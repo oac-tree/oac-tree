@@ -154,3 +154,21 @@ TEST_F(OutputTest, VariableDescriptionNotPresent)
   auto proc = ParseProcedureString(procedure_string);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
+
+// Output fails when the source variable is not present in the workspace.
+TEST_F(OutputTest, FromVariableNotPresent)
+{
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  static const std::string procedure_body{
+      R"RAW(
+  <Sequence>
+    <Output fromVar="missing"/>
+  </Sequence>
+  <Workspace>
+  </Workspace>
+)RAW"};
+
+  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
+  auto proc = ParseProcedureString(procedure_string);
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}

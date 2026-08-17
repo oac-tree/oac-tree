@@ -79,3 +79,35 @@ TEST(Equals, Equals_failure)
   EXPECT_TRUE(
       sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
+
+class EqualsFailureTest : public ::testing::Test
+{
+};
+
+// Equals fails when the left or right variable is missing.
+TEST_F(EqualsFailureTest, MissingVariable)
+{
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  {
+    const std::string body{R"(
+    <Equals leftVar="missing" rightVar="b"/>
+    <Workspace>
+        <Local name="b" type='{"type":"uint8"}' value='1' />
+    </Workspace>
+)"};
+    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+    ASSERT_TRUE(proc.get() != nullptr);
+    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  }
+  {
+    const std::string body{R"(
+    <Equals leftVar="a" rightVar="missing"/>
+    <Workspace>
+        <Local name="a" type='{"type":"uint8"}' value='1' />
+    </Workspace>
+)"};
+    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+    ASSERT_TRUE(proc.get() != nullptr);
+    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  }
+}

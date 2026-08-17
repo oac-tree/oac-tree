@@ -26,6 +26,10 @@
 
 #include <gtest/gtest.h>
 
+#include <sys/stat.h>
+
+#include <cstdio>
+
 using namespace sup::oac_tree;
 
 const std::string TEST_FILE_NAME = "GenericUtilsTestFile";
@@ -51,6 +55,47 @@ TEST_F(GenericUtilsTest, GetEnvironmentVariable)
   EXPECT_FALSE(env_var.empty());
   env_var = utils::GetEnvironmentVariable("THIS_ENVIRONMENT_VARIABLE_DOES_NOT_EXIST");
   EXPECT_TRUE(env_var.empty());
+}
+
+// CreateDir rejects an empty pathname.
+TEST_F(GenericUtilsTest, CreateDirEmptyPathFails)
+{
+  EXPECT_FALSE(utils::CreateDir(""));
+}
+
+// CreateDir creates a new directory, including missing parent directories.
+TEST_F(GenericUtilsTest, CreateDirCreatesNestedDirectories)
+{
+  const std::string base = "GenericUtilsTestDir";
+  const std::string nested = base + "/child/grandchild";
+
+  EXPECT_TRUE(utils::CreateDir(nested));
+
+  struct stat info{};
+  ASSERT_EQ(::stat(nested.c_str(), &info), 0);
+  EXPECT_TRUE(S_ISDIR(info.st_mode));
+
+  // Clean up bottom-up.
+  ::rmdir(nested.c_str());
+  ::rmdir((base + "/child").c_str());
+  ::rmdir(base.c_str());
+}
+
+// CreateDir returns true when the directory already exists.
+TEST_F(GenericUtilsTest, CreateDirExistingDirectorySucceeds)
+{
+  const std::string dir = "GenericUtilsTestExisting";
+
+  ASSERT_TRUE(utils::CreateDir(dir));
+  EXPECT_TRUE(utils::CreateDir(dir));
+
+  ::rmdir(dir.c_str());
+}
+
+// CreateDir fails when a path component is an existing file rather than a directory.
+TEST_F(GenericUtilsTest, CreateDirFailsWhenParentIsFile)
+{
+  EXPECT_FALSE(utils::CreateDir(TEST_FILE_NAME + "/sub"));
 }
 
 GenericUtilsTest::GenericUtilsTest()

@@ -141,3 +141,27 @@ TEST(Decrement, DecrementBoolFailure)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
+
+class DecrementFailureTest : public ::testing::Test
+{
+};
+
+// Decrement fails when the variable is not present in the workspace.
+TEST_F(DecrementFailureTest, MissingVariable)
+{
+  const std::string body{
+    R"(
+    <Sequence>
+        <Decrement varName="missing"/>
+    </Sequence>
+    <Workspace>
+        <Local name="a" type='{"type":"uint8"}' value='1' />
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}

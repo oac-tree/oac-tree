@@ -363,6 +363,38 @@ TEST_F(ProcedureTest, AddWorkspaceUnnamedVariables)
   EXPECT_THROW(ParseProcedureString(proc_str), ParseException);
 }
 
+// Execute and Halt return early on a procedure without a root instruction.
+TEST_F(ProcedureTest, ExecuteAndHaltWithoutRootInstruction)
+{
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  ASSERT_EQ(empty_proc.RootInstruction(), nullptr);
+  EXPECT_NO_THROW(empty_proc.ExecuteSingle(ui));
+  EXPECT_NO_THROW(empty_proc.Halt(ui));
+}
+
+// Timing helpers fall back to defaults without attributes and read them when present.
+TEST_F(ProcedureTest, TimingHelpers)
+{
+  const auto default_tick = TickTimeoutNs(empty_proc);
+  const auto default_accuracy = TimingAccuracyNs(empty_proc);
+  EXPECT_GT(default_tick, 0);
+  EXPECT_GT(default_accuracy, 0);
+
+  EXPECT_TRUE(empty_proc.AddAttribute(kTickTimeoutAttributeName, "0.5"));
+  EXPECT_TRUE(empty_proc.AddAttribute(kTimingAccuracyAttributeName, "0.25"));
+  EXPECT_EQ(TickTimeoutNs(empty_proc), 500000000);
+  EXPECT_EQ(TimingAccuracyNs(empty_proc), 250000000);
+}
+
+// GetFullPathName joins directory and filename unless the filename is absolute.
+TEST_F(ProcedureTest, GetFullPathName)
+{
+  EXPECT_EQ(GetFullPathName("dir", "file.xml"), "dir/file.xml");
+  EXPECT_EQ(GetFullPathName("dir/", "file.xml"), "dir/file.xml");
+  EXPECT_EQ(GetFullPathName("", "file.xml"), "file.xml");
+  EXPECT_EQ(GetFullPathName("dir", "/abs/file.xml"), "/abs/file.xml");
+}
+
 ProcedureTest::ProcedureTest()
     : mock_ui{}
     , empty_proc{}

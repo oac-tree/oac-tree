@@ -141,3 +141,27 @@ TEST(Increment, IncrementBoolFailure)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
+
+class IncrementFailureTest : public ::testing::Test
+{
+};
+
+// Increment fails when the variable is not present in the workspace.
+TEST_F(IncrementFailureTest, MissingVariable)
+{
+  const std::string body{
+    R"(
+    <Sequence>
+        <Increment varName="missing"/>
+    </Sequence>
+    <Workspace>
+        <Local name="a" type='{"type":"uint8"}' value='1' />
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}

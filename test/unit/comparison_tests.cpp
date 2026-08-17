@@ -262,3 +262,87 @@ TEST(LessThanOrEqual, EqualSuccess)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
 }
+
+class ComparisonFailureTest : public ::testing::Test
+{
+protected:
+  // Runs a comparison instruction and expects it to fail.
+  static bool ExecuteAndExpectFailure(const std::string& body)
+  {
+    sup::UnitTestHelper::EmptyUserInterface ui;
+    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+    if (proc.get() == nullptr)
+    {
+      return false;
+    }
+    return sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE);
+  }
+};
+
+// Comparison fails when the left variable is missing.
+TEST_F(ComparisonFailureTest, GreaterThanMissingVariable)
+{
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <GreaterThan leftVar="missing" rightVar="b"/>
+    <Workspace>
+        <Local name="b" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <GreaterThan leftVar="a" rightVar="missing"/>
+    <Workspace>
+        <Local name="a" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+}
+
+// Comparison fails when the left variable is missing.
+TEST_F(ComparisonFailureTest, GreaterThanOrEqualMissingVariable)
+{
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <GreaterThanOrEqual leftVar="missing" rightVar="b"/>
+    <Workspace>
+        <Local name="b" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <GreaterThanOrEqual leftVar="a" rightVar="missing"/>
+    <Workspace>
+        <Local name="a" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+}
+
+// Comparison fails when the left variable is missing.
+TEST_F(ComparisonFailureTest, LessThanMissingVariable)
+{
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <LessThan leftVar="missing" rightVar="b"/>
+    <Workspace>
+        <Local name="b" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <LessThan leftVar="a" rightVar="missing"/>
+    <Workspace>
+        <Local name="a" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+}
+
+// Comparison fails when the left variable is missing.
+TEST_F(ComparisonFailureTest, LessThanOrEqualMissingVariable)
+{
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <LessThanOrEqual leftVar="missing" rightVar="b"/>
+    <Workspace>
+        <Local name="b" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+    <LessThanOrEqual leftVar="a" rightVar="missing"/>
+    <Workspace>
+        <Local name="a" type='{"type":"uint64"}' value='10' />
+    </Workspace>
+)"));
+}

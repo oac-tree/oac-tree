@@ -631,3 +631,55 @@ TEST(AddMember, FailAddToStructInArrayOfStructs)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
+
+class AddMemberTest : public ::testing::Test
+{
+};
+
+// Execution fails when the output variable is not present in the workspace.
+TEST_F(AddMemberTest, FailOutputVariableNotFound)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <AddMember inputVar="var1" memberName="a" outputVar="missing"/>
+    </Sequence>
+    <Workspace>
+        <Local name="var1"
+               type='{"type":"uint32"}'
+               value='12345'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}
+
+// Execution fails on an empty member name once both variables are resolved.
+TEST_F(AddMemberTest, FailEmptyMemberNameWithValidVariables)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <AddMember inputVar="var1" memberName="" outputVar="var2"/>
+    </Sequence>
+    <Workspace>
+        <Local name="var1"
+               type='{"type":"uint32"}'
+               value='12345'/>
+        <Local name="var2"
+               dynamicType="true"
+               type='{"type":"struct","attributes":[{"a":{"type":"uint64"}}]}'
+               value='{"a":12345}'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}

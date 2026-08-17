@@ -234,3 +234,23 @@ TEST(UserConfirmation, VariableAttributesNotPresent)
   EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
+class UserConfirmationFailureTest : public ::testing::Test
+{
+};
+
+// UserConfirmation fails when the interface cannot provide a valid input future.
+TEST_F(UserConfirmationFailureTest, InvalidFuture)
+{
+  const std::string body{R"(
+  <UserConfirmation description="Proceed"/>
+  <Workspace>
+  </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+  ASSERT_TRUE(proc.get() != nullptr);
+
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}
+

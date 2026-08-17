@@ -153,3 +153,39 @@ TEST_F(InputTest, VariableDescription)
 
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
+
+// Input fails when the description references a missing variable.
+TEST_F(InputTest, DescriptionVariableNotPresent)
+{
+  const std::string body{R"(
+    <Sequence>
+        <Input description="@descr" outputVar="uint32"/>
+    </Sequence>
+    <Workspace>
+        <Local name="uint32" type='{"type":"uint32"}'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::MockUI ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}
+
+// Input fails when the interface cannot provide a valid input future.
+TEST_F(InputTest, InvalidFutureFails)
+{
+  const std::string body{R"(
+    <Sequence>
+        <Input description="pick" outputVar="uint32"/>
+    </Sequence>
+    <Workspace>
+        <Local name="uint32" type='{"type":"uint32"}'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}

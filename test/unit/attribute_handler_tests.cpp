@@ -233,6 +233,23 @@ TEST_F(AttributeHandlerTest, ComplexConstraint)
   }
 }
 
+// Adding a string attribute that already exists fails.
+TEST_F(AttributeHandlerTest, AddStringAttributeTwiceFails)
+{
+  AttributeHandler handler;
+  EXPECT_TRUE(handler.AddStringAttribute(kStrAttrName, kStrAttrValue));
+  EXPECT_FALSE(handler.AddStringAttribute(kStrAttrName, kBoolAttrValue));
+}
+
+// Setting a string attribute that was not added yet appends it.
+TEST_F(AttributeHandlerTest, SetStringAttributeNewNameAppends)
+{
+  AttributeHandler handler;
+  EXPECT_FALSE(handler.HasStringAttribute(kStrAttrName));
+  handler.SetStringAttribute(kStrAttrName, kStrAttrValue);
+  EXPECT_TRUE(handler.HasStringAttribute(kStrAttrName));
+}
+
 AttributeHandlerTest::AttributeHandlerTest() = default;
 
 AttributeHandlerTest::~AttributeHandlerTest() = default;

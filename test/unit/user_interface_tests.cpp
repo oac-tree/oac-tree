@@ -270,6 +270,76 @@ TEST_F(UserInterfaceTest, InstructionExecution)
   wait->ExecuteSingle(mock_ui, empty_ws);
 }
 
+// Each optional field with the wrong type is rejected on its own (preceding fields absent).
+TEST_F(UserInterfaceTest, UserChoiceMetadataRejectsEachInvalidField)
+{
+  {
+    auto metadata = CreateUserChoiceMetadata();
+    metadata.AddMember(Constants::USER_CHOICES_DIALOG_TYPE_NAME, sup::dto::AnyValue{"not uint32"});
+    EXPECT_FALSE(IsUserChoiceMetadata(metadata));
+  }
+  {
+    auto metadata = CreateUserChoiceMetadata();
+    metadata.AddMember(Constants::USER_CHOICES_MODAL_NAME, sup::dto::AnyValue{"not bool"});
+    EXPECT_FALSE(IsUserChoiceMetadata(metadata));
+  }
+  {
+    auto metadata = CreateUserChoiceMetadata();
+    metadata.AddMember(Constants::USER_CHOICES_TITLE_NAME, sup::dto::AnyValue{false});
+    EXPECT_FALSE(IsUserChoiceMetadata(metadata));
+  }
+  {
+    auto metadata = CreateUserChoiceMetadata();
+    metadata.AddMember(Constants::USER_CHOICES_INFORMATIVE_TEXT_NAME, sup::dto::AnyValue{42});
+    EXPECT_FALSE(IsUserChoiceMetadata(metadata));
+  }
+  {
+    auto metadata = CreateUserChoiceMetadata();
+    metadata.AddMember(Constants::USER_CHOICES_DETAILS_NAME, sup::dto::AnyValue{true});
+    EXPECT_FALSE(IsUserChoiceMetadata(metadata));
+  }
+}
+
+// An interface that cannot provide a valid future yields an empty user-value future.
+TEST_F(UserInterfaceTest, CreateUserValueFutureInvalidFuture)
+{
+  sup::dto::AnyValue value{sup::dto::UnsignedInteger16Type, 0};
+  auto future = CreateUserValueFuture(empty_ui, *wait, value, "description");
+  EXPECT_EQ(future.get(), nullptr);
+}
+
+// An interface that cannot provide a valid future yields an empty user-choice future.
+TEST_F(UserInterfaceTest, CreateUserChoiceFutureInvalidFuture)
+{
+  std::vector<std::string> options{"a", "b"};
+  auto future = CreateUserChoiceFuture(empty_ui, *wait, options, {});
+  EXPECT_EQ(future.get(), nullptr);
+}
+
+// An interruptable choice fails when no valid future is available.
+TEST_F(UserInterfaceTest, GetInterruptableUserChoiceInvalidFuture)
+{
+  std::vector<std::string> options{"a", "b"};
+  auto [retrieved, choice] = GetInterruptableUserChoice(empty_ui, *wait, options, {});
+  EXPECT_FALSE(retrieved);
+  EXPECT_EQ(choice, -1);
+}
+
+// An interruptable choice returns the user's selection on success.
+TEST_F(UserInterfaceTest, GetInterruptableUserChoiceSuccess)
+{
+  sup::UnitTestHelper::MockJobInfoIO mock_job_io;
+  Procedure proc{};
+  JobInterfaceAdapter ui{proc, mock_job_io};
+  auto instr = GlobalInstructionRegistry().Create("Wait");
+
+  std::vector<std::string> options{"a", "b"};
+  EXPECT_CALL(mock_job_io, GetUserChoice(_, options, _)).WillOnce(Return(1));
+  auto [retrieved, choice] = GetInterruptableUserChoice(ui, *instr, options, {});
+  EXPECT_TRUE(retrieved);
+  EXPECT_EQ(choice, 1);
+}
+
 UserInterfaceTest::UserInterfaceTest()
     : mock_ui{}, empty_ui{}, empty_ws{}, wait{GlobalInstructionRegistry().Create("Wait")}
 {}

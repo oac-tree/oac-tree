@@ -209,6 +209,47 @@ TEST_F(WaitForVariablesTest, WaitForMultipleFileVarsFailure)
   EXPECT_NE(pos, std::string::npos);
 }
 
+// A blocking wait fails once the timeout elapses while the variable stays unavailable.
+TEST_F(WaitForVariablesTest, BlockingWaitForFileVarsFailure)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <WaitForVariables timeout="0.1" varType="File" blocking="true"/>
+    </Sequence>
+    <Workspace>
+        <Local name="a" type='{"type":"uint8"}' value='0' />
+        <File name="file" file="does_not_exist.json"/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}
+
+// A timeout value outside the supported limits makes the instruction fail.
+TEST_F(WaitForVariablesTest, TimeoutOutOfRangeFails)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <WaitForVariables timeout="-1.0" varType="Local"/>
+    </Sequence>
+    <Workspace>
+        <Local name="a" type='{"type":"uint8"}' value='0' />
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}
+
 WaitForVariablesTest::WaitForVariablesTest()
   : m_test_file{kTestFileName, ""}
 {}

@@ -275,3 +275,41 @@ TEST_F(WriteFileTest, WriteAndReadBackWithFileVariable)
   sup::UnitTestHelper::EmptyUserInterface ui;
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
+
+// Execution fails when the file name attribute references a missing variable.
+TEST_F(WriteFileTest, FailFileNameMissingVariable)
+{
+  const std::string body{R"(
+    <Sequence>
+        <WriteFile inputVar="input" file="@missing"/>
+    </Sequence>
+    <Workspace>
+        <Local name="input" type='{"type":"uint8"}' value='7'/>
+    </Workspace>
+)"};
+
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+  ASSERT_TRUE(proc.get() != nullptr);
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}
+
+// Execution fails when the target file cannot be written.
+TEST_F(WriteFileTest, FailUnwritablePath)
+{
+  const std::string body{R"(
+    <Sequence>
+        <WriteFile inputVar="input" file="/nonexistent_dir_xyz/out.json"/>
+    </Sequence>
+    <Workspace>
+        <Local name="input" type='{"type":"uint8"}' value='7'/>
+    </Workspace>
+)"};
+
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+  ASSERT_TRUE(proc.get() != nullptr);
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+}

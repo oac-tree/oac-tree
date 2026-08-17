@@ -47,6 +47,7 @@ target_sources(${unit-tests}
     instruction_state_tests.cpp
     instruction_tests.cpp
     instruction_tree_tests.cpp
+    instruction_utils_tests.cpp
     job_command_queue_tests.cpp
     job_command_tests.cpp
     job_info_tests.cpp

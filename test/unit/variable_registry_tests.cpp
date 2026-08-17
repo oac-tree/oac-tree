@@ -221,6 +221,27 @@ TEST_F(VariableRegistryTest, SetAllEmptyDocFields)
   EXPECT_EQ(doc.GetField(field_name), field_val);
 }
 
+// Registering the same variable name twice throws.
+TEST_F(VariableRegistryTest, RegisterVariableTwiceThrows)
+{
+  EXPECT_TRUE(RegisterVariable<FileVariable>(empty_reg));
+  EXPECT_THROW(RegisterVariable<FileVariable>(empty_reg), InvalidOperationException);
+}
+
+// Setting a documentation field for an unknown variable throws.
+TEST_F(VariableRegistryTest, SetDocumentationFieldUnknownThrows)
+{
+  EXPECT_THROW(
+      empty_reg.SetDocumentationField("DoesNotExist", Constants::VAR_DOC_DESCRIPTION, "value"),
+      InvalidOperationException);
+}
+
+// Querying the plugin of an unknown variable returns an empty string.
+TEST_F(VariableRegistryTest, GetPluginForUnknownVariableReturnsEmpty)
+{
+  EXPECT_TRUE(GetPluginForVariable(empty_reg, "DoesNotExist").empty());
+}
+
 VariableRegistryTest::VariableRegistryTest() : empty_reg{} {}
 
 VariableRegistryTest::~VariableRegistryTest() = default;

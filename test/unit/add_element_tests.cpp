@@ -543,3 +543,77 @@ TEST(AddElement, FailTypeLockedDynamicTypeImplicitlyDefined)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
+
+class AddElementTest : public ::testing::Test
+{
+};
+
+// Execution fails when the input variable is not present in the workspace.
+TEST_F(AddElementTest, FailInputVariableNotFound)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <AddElement inputVar="missing" outputVar="var2"/>
+    </Sequence>
+    <Workspace>
+        <Local name="var2"
+               dynamicType="true"
+               type='{"type":"array","multiplicity":1,"element":{"type":"uint8"}}'
+               value='[0]'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}
+
+// Execution fails when the output variable is not present in the workspace.
+TEST_F(AddElementTest, FailOutputVariableNotFound)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <AddElement inputVar="var1" outputVar="missing"/>
+    </Sequence>
+    <Workspace>
+        <Local name="var1"
+               type='{"type":"uint8"}'
+               value='28'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}
+
+// Execution fails when the output variable is not an array.
+TEST_F(AddElementTest, FailOutputNotArray)
+{
+  const std::string body{
+      R"(
+    <Sequence>
+        <AddElement inputVar="var1" outputVar="var2"/>
+    </Sequence>
+    <Workspace>
+        <Local name="var1"
+               type='{"type":"uint8"}'
+               value='28'/>
+        <Local name="var2"
+               type='{"type":"uint8"}'
+               value='0'/>
+    </Workspace>
+)"};
+
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+
+  ASSERT_TRUE(proc.get() != nullptr);
+  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+}

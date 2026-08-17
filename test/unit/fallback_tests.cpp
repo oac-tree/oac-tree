@@ -30,7 +30,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Fallback, Procedure_first)
+class FallbackTest : public ::testing::Test
+{
+};
+
+TEST_F(FallbackTest, Procedure_first)
 {
   const std::string body{R"(
     <Fallback>
@@ -53,7 +57,7 @@ TEST(Fallback, Procedure_first)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 1);
 }
 
-TEST(Fallback, Procedure_alternative)
+TEST_F(FallbackTest, Procedure_alternative)
 {
   const std::string body{R"(
     <Fallback>
@@ -76,7 +80,7 @@ TEST(Fallback, Procedure_alternative)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 2);
 }
 
-TEST(Fallback, Procedure_failure)
+TEST_F(FallbackTest, Procedure_failure)
 {
   const std::string body{R"(
     <Fallback>

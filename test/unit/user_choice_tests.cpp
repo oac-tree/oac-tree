@@ -28,7 +28,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(UserChoice, GetUserChoice)
+class UserChoiceTest : public ::testing::Test
+{
+};
+
+TEST_F(UserChoiceTest, GetUserChoice)
 {
   using sup::UnitTestHelper::CounterInstruction;
   using sup::UnitTestHelper::TryAndExecute;
@@ -76,7 +80,7 @@ TEST(UserChoice, GetUserChoice)
   EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(UserChoice, VariableDescription)
+TEST_F(UserChoiceTest, VariableDescription)
 {
   using sup::UnitTestHelper::CounterInstruction;
   using sup::UnitTestHelper::TryAndExecute;
@@ -100,7 +104,7 @@ TEST(UserChoice, VariableDescription)
   EXPECT_TRUE(TryAndExecute(proc, ui));
 }
 
-TEST(UserChoice, VariableDescriptionWrongType)
+TEST_F(UserChoiceTest, VariableDescriptionWrongType)
 {
   using sup::UnitTestHelper::CounterInstruction;
   using sup::UnitTestHelper::TryAndExecute;
@@ -124,7 +128,7 @@ TEST(UserChoice, VariableDescriptionWrongType)
   EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(UserChoice, VariableDescriptionNotPresent)
+TEST_F(UserChoiceTest, VariableDescriptionNotPresent)
 {
   using sup::UnitTestHelper::CounterInstruction;
   using sup::UnitTestHelper::TryAndExecute;

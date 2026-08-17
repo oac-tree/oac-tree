@@ -59,7 +59,11 @@ DocumentationEntry sup::oac_tree::InstructionDocFor<TestInstruction>()
 
 const std::string TestInstruction::Type = "TestInstruction";
 
-TEST(InstructionRegistryTest, RegisterInstruction)
+class InstructionRegistryTest : public ::testing::Test
+{
+};
+
+TEST_F(InstructionRegistryTest, RegisterInstruction)
 {
   // Copy global registry
   auto registry = GlobalInstructionRegistry();
@@ -94,7 +98,7 @@ TEST(InstructionRegistryTest, RegisterInstruction)
   EXPECT_EQ(doc.GetField(Constants::INSTR_DOC_DESCRIPTION), "TEST");
 }
 
-TEST(InstructionRegistryTest, BaseInstructions)
+TEST_F(InstructionRegistryTest, BaseInstructions)
 {
   const auto registered_names = GlobalInstructionRegistry().RegisteredInstructionNames();
   const std::vector<std::string> ignore_list{ "Counter" };
@@ -122,7 +126,7 @@ TEST(InstructionRegistryTest, BaseInstructions)
   }
 }
 
-TEST(InstructionRegistryTest, QueryRegistry)
+TEST_F(InstructionRegistryTest, QueryRegistry)
 {
   const auto& registry = GlobalInstructionRegistry();
   const auto registered_names = registry.RegisteredInstructionNames();
@@ -150,13 +154,13 @@ TEST(InstructionRegistryTest, QueryRegistry)
   EXPECT_EQ(core_instructions.size() + custom_instructions.size(), registered_names.size());
 }
 
-TEST(InstructionRegistryTest, CreateFailure)
+TEST_F(InstructionRegistryTest, CreateFailure)
 {
   EXPECT_THROW(GlobalInstructionRegistry().Create("UndefinedInstructionName"),
                InvalidOperationException);
 }
 
-TEST(InstructionRegistryTest, InstructionDocs)
+TEST_F(InstructionRegistryTest, InstructionDocs)
 {
   InstructionRegistry registry{};
   // GetDocumentation throws for unknown instruction
@@ -178,7 +182,7 @@ TEST(InstructionRegistryTest, InstructionDocs)
   EXPECT_EQ(doc.GetField(field_name), field_val);
 }
 
-TEST(InstructionRegistryTest, SetAllEmptyDocFields)
+TEST_F(InstructionRegistryTest, SetAllEmptyDocFields)
 {
   InstructionRegistry registry{};
   // GetDocumentation throws for unknown instruction

@@ -28,7 +28,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(ExecutionStatus, EnumeratorStrings)
+class ExecutionStatusTest : public ::testing::Test
+{
+};
+
+TEST_F(ExecutionStatusTest, EnumeratorStrings)
 {
   // No user code should depend on the exact string representations of the execution
   // statuses. So this test only assures they are not empty and different.

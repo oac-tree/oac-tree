@@ -42,7 +42,11 @@ const std::string DEFAULT_CANCEL_TEXT = "Cancel";
 using namespace sup::oac_tree;
 using sup::UnitTestHelper::TryAndExecute;
 
-TEST(UserConfirmation, GetUserConfirmation)
+class UserConfirmationTest : public ::testing::Test
+{
+};
+
+TEST_F(UserConfirmationTest, GetUserConfirmation)
 {
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -75,7 +79,7 @@ TEST(UserConfirmation, GetUserConfirmation)
   EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(UserConfirmation, Attributes)
+TEST_F(UserConfirmationTest, Attributes)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create(USER_CONFIRMATION_TYPE);
@@ -90,7 +94,7 @@ TEST(UserConfirmation, Attributes)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(UserConfirmation, OptionLabels)
+TEST_F(UserConfirmationTest, OptionLabels)
 {
   Procedure proc;
   Workspace ws;
@@ -144,7 +148,7 @@ TEST(UserConfirmation, OptionLabels)
   }
 }
 
-TEST(UserConfirmation, Metadata)
+TEST_F(UserConfirmationTest, Metadata)
 {
   Procedure proc;
   Workspace ws;
@@ -175,7 +179,7 @@ TEST(UserConfirmation, Metadata)
              dialog_type::kConfirmation);
 }
 
-TEST(UserConfirmation, VariableAttributes)
+TEST_F(UserConfirmationTest, VariableAttributes)
 {
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -195,7 +199,7 @@ TEST(UserConfirmation, VariableAttributes)
   EXPECT_TRUE(TryAndExecute(proc, ui));
 }
 
-TEST(UserConfirmation, VariableAttributesWrongType)
+TEST_F(UserConfirmationTest, VariableAttributesWrongType)
 {
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -215,7 +219,7 @@ TEST(UserConfirmation, VariableAttributesWrongType)
   EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(UserConfirmation, VariableAttributesNotPresent)
+TEST_F(UserConfirmationTest, VariableAttributesNotPresent)
 {
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(

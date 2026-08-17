@@ -31,7 +31,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(SucceedFail, Setup)
+class SucceedFailTest : public ::testing::Test
+{
+};
+
+TEST_F(SucceedFailTest, Setup)
 {
   Procedure proc;
   auto instr1 = GlobalInstructionRegistry().Create("Succeed");
@@ -41,7 +45,7 @@ TEST(SucceedFail, Setup)
   EXPECT_NO_THROW(instr2->Setup(proc));
 }
 
-TEST(SucceedFail, Succeed)
+TEST_F(SucceedFailTest, Succeed)
 {
   const std::string body{
     R"(
@@ -60,7 +64,7 @@ TEST(SucceedFail, Succeed)
 }
 
 
-TEST(SucceedFail, Fail)
+TEST_F(SucceedFailTest, Fail)
 {
   const std::string body{
     R"(
@@ -78,7 +82,7 @@ TEST(SucceedFail, Fail)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(SucceedFail, FallbackSuccess)
+TEST_F(SucceedFailTest, FallbackSuccess)
 {
   const std::string body{
     R"(
@@ -97,7 +101,7 @@ TEST(SucceedFail, FallbackSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(SucceedFail, ParallelSuccess)
+TEST_F(SucceedFailTest, ParallelSuccess)
 {
   const std::string body{
     R"(
@@ -116,7 +120,7 @@ TEST(SucceedFail, ParallelSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(SucceedFail, ParallelFail)
+TEST_F(SucceedFailTest, ParallelFail)
 {
   const std::string body{
     R"(

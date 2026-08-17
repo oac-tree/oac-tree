@@ -31,7 +31,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(ResetVariable, Setup)
+class ResetVariableTest : public ::testing::Test
+{
+};
+
+TEST_F(ResetVariableTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("ResetVariable");
@@ -41,7 +45,7 @@ TEST(ResetVariable, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(ResetVariable, CopyWithReset)
+TEST_F(ResetVariableTest, CopyWithReset)
 {
   const std::string body{R"(
     <Sequence>
@@ -63,7 +67,7 @@ TEST(ResetVariable, CopyWithReset)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ResetVariable, CopyWithResetFailure)
+TEST_F(ResetVariableTest, CopyWithResetFailure)
 {
   const std::string body{R"(
     <Sequence>
@@ -85,7 +89,7 @@ TEST(ResetVariable, CopyWithResetFailure)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ResetVariable, CopyWithoutReset)
+TEST_F(ResetVariableTest, CopyWithoutReset)
 {
   const std::string body{R"(
     <Sequence>

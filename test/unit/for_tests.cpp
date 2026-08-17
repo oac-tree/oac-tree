@@ -32,7 +32,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(For, Setup)
+class ForTest : public ::testing::Test
+{
+};
+
+TEST_F(ForTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("For");
@@ -47,7 +51,7 @@ TEST(For, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(For, Registration)
+TEST_F(ForTest, Registration)
 {
   InstructionRegistry registry = GlobalInstructionRegistry();
   auto names = registry.RegisteredInstructionNames();
@@ -55,7 +59,7 @@ TEST(For, Registration)
   ASSERT_TRUE(it != names.end());
 }
 
-TEST(For, Success)
+TEST_F(ForTest, Success)
 {
   const std::string body{
     R"(
@@ -77,7 +81,7 @@ TEST(For, Success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(For, CastElement)
+TEST_F(ForTest, CastElement)
 {
   const std::string body{
     R"(
@@ -99,7 +103,7 @@ TEST(For, CastElement)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(For, UntypedElementVar)
+TEST_F(ForTest, UntypedElementVar)
 {
   const std::string body{
     R"(
@@ -121,7 +125,7 @@ TEST(For, UntypedElementVar)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(For, EmptyArrayName)
+TEST_F(ForTest, EmptyArrayName)
 {
   const std::string body{
     R"(
@@ -142,7 +146,7 @@ TEST(For, EmptyArrayName)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(For, NotAnArray)
+TEST_F(ForTest, NotAnArray)
 {
   const std::string body{
     R"(
@@ -164,7 +168,7 @@ TEST(For, NotAnArray)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(For, TypeMismatch)
+TEST_F(ForTest, TypeMismatch)
 {
   const std::string body{
     R"(

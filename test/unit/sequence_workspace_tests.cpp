@@ -32,7 +32,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(SequenceWorkspace, CopyVariable)
+class SequenceWorkspaceTest : public ::testing::Test
+{
+};
+
+TEST_F(SequenceWorkspaceTest, CopyVariable)
 {
   const std::string body{R"(
     <Sequence>

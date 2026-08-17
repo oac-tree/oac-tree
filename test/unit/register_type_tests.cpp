@@ -113,7 +113,11 @@ const std::string JSONRangeRepresentation =
 }
 )RAW";
 
-TEST(RegisterType, string_success)
+class RegisterTypeTest : public ::testing::Test
+{
+};
+
+TEST_F(RegisterTypeTest, string_success)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc_str = sup::UnitTestHelper::CreateProcedureString(RegisterTypeProcedureString);
@@ -123,7 +127,7 @@ TEST(RegisterType, string_success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(RegisterType, string_failed)
+TEST_F(RegisterTypeTest, string_failed)
 {
   auto proc_str = sup::UnitTestHelper::CreateProcedureString(FailedRegisterTypeProcedureString);
   auto proc = ParseProcedureString(proc_str);
@@ -131,7 +135,7 @@ TEST(RegisterType, string_failed)
   EXPECT_THROW(proc->Setup(), ProcedureSetupException);
 }
 
-TEST(RegisterType, file_success)
+TEST_F(RegisterTypeTest, file_success)
 {
   sup::UnitTestHelper::TemporaryTestFile json_file(JSON_FILE_NAME, JSONRangeRepresentation);
   sup::UnitTestHelper::EmptyUserInterface ui;
@@ -158,14 +162,14 @@ TEST(RegisterType, file_success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(RegisterType, file_and_type_failed)
+TEST_F(RegisterTypeTest, file_and_type_failed)
 {
   auto proc_str = sup::UnitTestHelper::CreateProcedureString(
     FailedRegisterTypeFromFileAndTypeProcedureString);
   EXPECT_THROW(ParseProcedureString(proc_str), ParseException);
 }
 
-TEST(RegisterType, file_failed)
+TEST_F(RegisterTypeTest, file_failed)
 {
   auto proc_str = sup::UnitTestHelper::CreateProcedureString(
     FailedRegisterTypeFromFileProcedureString);

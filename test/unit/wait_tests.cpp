@@ -34,7 +34,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Wait, Setup)
+class WaitTest : public ::testing::Test
+{
+};
+
+TEST_F(WaitTest, Setup)
 {
   Procedure proc;
   {
@@ -66,7 +70,7 @@ TEST(Wait, Setup)
   }
 }
 
-TEST(Wait, InitialState)
+TEST_F(WaitTest, InitialState)
 {
   Wait instruction;
   EXPECT_EQ(instruction.ChildrenCount(), 0);
@@ -75,7 +79,7 @@ TEST(Wait, InitialState)
   EXPECT_FALSE(instruction.TakeInstruction(0));
 }
 
-TEST(Wait, Registration)
+TEST_F(WaitTest, Registration)
 {
   auto existing_names = GlobalInstructionRegistry().RegisteredInstructionNames();
 
@@ -83,7 +87,7 @@ TEST(Wait, Registration)
   EXPECT_TRUE(it != existing_names.end());
 }
 
-TEST(Wait, Success)
+TEST_F(WaitTest, Success)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -97,7 +101,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Wait, BlockingSuccess)
+TEST_F(WaitTest, BlockingSuccess)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -111,7 +115,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Wait, SuccessWithTimeout)
+TEST_F(WaitTest, SuccessWithTimeout)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -125,7 +129,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Wait, BlockingSuccessWithTimeout)
+TEST_F(WaitTest, BlockingSuccessWithTimeout)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -139,7 +143,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Wait, VariableTimeout)
+TEST_F(WaitTest, VariableTimeout)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -155,7 +159,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Wait, BlockingVariableTimeout)
+TEST_F(WaitTest, BlockingVariableTimeout)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -171,7 +175,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Wait, VariableTimeoutWrongType)
+TEST_F(WaitTest, VariableTimeoutWrongType)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -187,7 +191,7 @@ R"RAW(
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(Wait, VariableTimeoutNotPresent)
+TEST_F(WaitTest, VariableTimeoutNotPresent)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -201,10 +205,6 @@ R"RAW(
   auto proc = ParseProcedureString(procedure_string);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
-
-class WaitTest : public ::testing::Test
-{
-};
 
 // A timeout value outside the supported limits makes the instruction fail.
 TEST_F(WaitTest, TimeoutOutOfRangeFails)

@@ -30,7 +30,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(WaitForVariable, Setup)
+class WaitForVariableTest : public ::testing::Test
+{
+};
+
+TEST_F(WaitForVariableTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("WaitForVariable");
@@ -41,7 +45,7 @@ TEST(WaitForVariable, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(WaitForVariable, WaitForVariableEmptyValueFailure)
+TEST_F(WaitForVariableTest, WaitForVariableEmptyValueFailure)
 {
   const std::string body{
       R"(
@@ -60,7 +64,7 @@ TEST(WaitForVariable, WaitForVariableEmptyValueFailure)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, WaitForVariableSuccess)
+TEST_F(WaitForVariableTest, WaitForVariableSuccess)
 {
   const std::string body{
       R"(
@@ -79,7 +83,7 @@ TEST(WaitForVariable, WaitForVariableSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, BlockingWaitForVariableSuccess)
+TEST_F(WaitForVariableTest, BlockingWaitForVariableSuccess)
 {
   const std::string body{
       R"(
@@ -98,7 +102,7 @@ TEST(WaitForVariable, BlockingWaitForVariableSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, WaitForVariableEqualSuccess)
+TEST_F(WaitForVariableTest, WaitForVariableEqualSuccess)
 {
   const std::string body{
       R"(
@@ -118,7 +122,7 @@ TEST(WaitForVariable, WaitForVariableEqualSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, BlockingWaitForVariableEqualSuccess)
+TEST_F(WaitForVariableTest, BlockingWaitForVariableEqualSuccess)
 {
   const std::string body{
       R"(
@@ -138,7 +142,7 @@ TEST(WaitForVariable, BlockingWaitForVariableEqualSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, WaitForVariableParallelSuccess)
+TEST_F(WaitForVariableTest, WaitForVariableParallelSuccess)
 {
   const std::string body{
       R"(
@@ -159,7 +163,7 @@ TEST(WaitForVariable, WaitForVariableParallelSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, BlockingWaitForVariableParallelSuccess)
+TEST_F(WaitForVariableTest, BlockingWaitForVariableParallelSuccess)
 {
   const std::string body{
       R"(
@@ -180,7 +184,7 @@ TEST(WaitForVariable, BlockingWaitForVariableParallelSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, WaitForVariableParallelFailure)
+TEST_F(WaitForVariableTest, WaitForVariableParallelFailure)
 {
   const std::string body{
       R"(
@@ -202,7 +206,7 @@ TEST(WaitForVariable, WaitForVariableParallelFailure)
 }
 
 
-TEST(WaitForVariable, BlockingWaitForVariableParallelFailure)
+TEST_F(WaitForVariableTest, BlockingWaitForVariableParallelFailure)
 {
   const std::string body{
       R"(
@@ -224,7 +228,7 @@ TEST(WaitForVariable, BlockingWaitForVariableParallelFailure)
 }
 
 
-TEST(WaitForVariable, WaitForVariableParallelMultipleSuccess)
+TEST_F(WaitForVariableTest, WaitForVariableParallelMultipleSuccess)
 {
   const std::string body{
     R"(
@@ -250,7 +254,7 @@ TEST(WaitForVariable, WaitForVariableParallelMultipleSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, VariableTimeout)
+TEST_F(WaitForVariableTest, VariableTimeout)
 {
   const std::string body{
       R"(
@@ -270,7 +274,7 @@ TEST(WaitForVariable, VariableTimeout)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(WaitForVariable, VariableTimeoutWrongType)
+TEST_F(WaitForVariableTest, VariableTimeoutWrongType)
 {
   const std::string body{
       R"(
@@ -290,7 +294,7 @@ TEST(WaitForVariable, VariableTimeoutWrongType)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(WaitForVariable, VariableTimeoutNotPresent)
+TEST_F(WaitForVariableTest, VariableTimeoutNotPresent)
 {
   const std::string body{
       R"(

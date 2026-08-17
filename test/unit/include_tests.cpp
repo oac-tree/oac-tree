@@ -31,7 +31,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Include, SetupSuccessful)
+class IncludeTest : public ::testing::Test
+{
+};
+
+TEST_F(IncludeTest, SetupSuccessful)
 {
   const std::string body{R"(
     <Sequence name="DontWait">
@@ -46,7 +50,7 @@ TEST(Include, SetupSuccessful)
   EXPECT_NO_THROW(proc->Setup());
 }
 
-TEST(Include, VariableFromInclude)
+TEST_F(IncludeTest, VariableFromInclude)
 {
   const std::string body{R"(
     <Sequence name="DontWait">
@@ -61,7 +65,7 @@ TEST(Include, VariableFromInclude)
   EXPECT_NO_THROW(proc->Setup());
 }
 
-TEST(Include, MissingPath)
+TEST_F(IncludeTest, MissingPath)
 {
   const std::string body{R"(
     <Sequence name="DontWait">
@@ -76,7 +80,7 @@ TEST(Include, MissingPath)
   EXPECT_THROW(proc->Setup(), InstructionSetupException);
 }
 
-TEST(Include, WrongPath)
+TEST_F(IncludeTest, WrongPath)
 {
   const std::string body{R"(
     <Sequence name="DontWait">
@@ -91,7 +95,7 @@ TEST(Include, WrongPath)
   EXPECT_THROW(proc->Setup(), InstructionSetupException);
 }
 
-TEST(Include, MissingVariableFromInclude)
+TEST_F(IncludeTest, MissingVariableFromInclude)
 {
   const std::string body{R"(
     <Sequence name="DontWait">
@@ -106,7 +110,7 @@ TEST(Include, MissingVariableFromInclude)
   EXPECT_THROW(proc->Setup(), InstructionSetupException);
 }
 
-TEST(Include, Procedure_local)
+TEST_F(IncludeTest, Procedure_local)
 {
   const std::string body{R"(
     <Sequence name="CountTwice">
@@ -127,7 +131,7 @@ TEST(Include, Procedure_local)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 20);
 }
 
-TEST(Include, Procedure_param)
+TEST_F(IncludeTest, Procedure_param)
 {
   const std::string body{R"(
     <Sequence name="CountParam">
@@ -148,7 +152,7 @@ TEST(Include, Procedure_param)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 20);
 }
 
-TEST(Include, Procedure_decorator)
+TEST_F(IncludeTest, Procedure_decorator)
 {
   const std::string body{R"(
     <ForceSuccess name="CountParamWithDecorator">
@@ -170,7 +174,7 @@ incr="2"/>
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 20);
 }
 
-TEST(Include, Procedure_undefined)
+TEST_F(IncludeTest, Procedure_undefined)
 {
   const std::string body{R"(
     <Sequence isRoot="true">
@@ -189,7 +193,7 @@ TEST(Include, Procedure_undefined)
   EXPECT_THROW(sup::UnitTestHelper::TryAndExecute(proc, ui), InstructionSetupException);
 }
 
-TEST(Include, Procedure_extern)
+TEST_F(IncludeTest, Procedure_extern)
 {
   // preparing test file for inclusion
   const std::string body{R"(
@@ -219,7 +223,7 @@ TEST(Include, Procedure_extern)
   ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Include, Procedure_nested)
+TEST_F(IncludeTest, Procedure_nested)
 {
   // preparing files for recursive inclusion
   ASSERT_TRUE(utils::CreateDir("target/include_tests/waits"));

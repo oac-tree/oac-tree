@@ -55,14 +55,18 @@ const std::string AsyncDecoratorString =
 </Procedure>
 )RAW";
 
-TEST(AsyncDecorator, ReactiveProcedure)
+class AsyncDecoratorTest : public ::testing::Test
+{
+};
+
+TEST_F(AsyncDecoratorTest, ReactiveProcedure)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(AsyncDecoratorString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AsyncDecorator, Setup)
+TEST_F(AsyncDecoratorTest, Setup)
 {
   auto async_dec = GlobalInstructionRegistry().Create("Async");
   ASSERT_NE(async_dec.get(), nullptr);

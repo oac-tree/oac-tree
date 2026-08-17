@@ -32,7 +32,11 @@ using namespace sup::oac_tree;
 // immediately. Block resolves after both resolution conditions are met as
 // expected. This also implies that the nested listen trigger is actuated in
 // delay.
-TEST(NestedListenTest, InnerConditionMetFirst)
+class NestedListenTest : public ::testing::Test
+{
+};
+
+TEST_F(NestedListenTest, InnerConditionMetFirst)
 {
   static const std::string procedure_body{
 R"RAW(
@@ -92,7 +96,7 @@ R"RAW(
 
 // When the outer listen is triggered, the inner listen cannot yet be resolved.
 // Block resolves after both resolution conditions are met as expected.
-TEST(NestedListenTest, InnerConditionMetLast)
+TEST_F(NestedListenTest, InnerConditionMetLast)
 {
   static const std::string procedure_body{
 R"RAW(
@@ -156,7 +160,7 @@ R"RAW(
 // in turn await its own return condition. Meeting both conditions in order
 // results in a block return despite the fact that the outer condition is no
 // longer met by the time the inner one is met.
-TEST(NestedListenTest, MutuallyExclusiveConditionsMetSeriallyInOrder)
+TEST_F(NestedListenTest, MutuallyExclusiveConditionsMetSeriallyInOrder)
 {
   static const std::string procedure_body{
 R"RAW(
@@ -217,7 +221,7 @@ R"RAW(
 // condition is met first, but not checked then as it's conditioned on the outer
 // condition. This results in the block never returning, which is detected by
 // "listen_stuck_monitor".
-TEST(NestedListenTest, MutuallyExclusiveConditionsMetSeriallyOutOfOrder)
+TEST_F(NestedListenTest, MutuallyExclusiveConditionsMetSeriallyOutOfOrder)
 {
   static const std::string procedure_body{
 R"RAW(

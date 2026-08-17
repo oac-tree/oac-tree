@@ -80,6 +80,10 @@ protected:
   StrictTestJobInfoIO m_test_job_info_io;
 };
 
+class JobStatesTest : public ::testing::Test
+{
+};
+
 TEST_F(LocalJobTest, Construction)
 {
   EXPECT_CALL(m_test_job_info_io, InitNumberOfInstructions(3)).Times(Exactly(1));
@@ -249,7 +253,7 @@ TEST_F(LocalJobTest, MoveAssignment)
   EXPECT_TRUE(m_test_job_info_io.WaitForJobState(successful_job_state, 1.0));
 }
 
-TEST(JobStates, JobStateToString)
+TEST_F(JobStatesTest, JobStateToString)
 {
   EXPECT_EQ(ToString(JobState::kInitial), "Initial");
   EXPECT_EQ(ToString(JobState::kPaused), "Paused");
@@ -261,13 +265,13 @@ TEST(JobStates, JobStateToString)
   EXPECT_EQ(ToString(static_cast<JobState>(-1)), "Unknown JobState");
 }
 
-TEST(JobStates, FinishedStates) {
+TEST_F(JobStatesTest, FinishedStates) {
     EXPECT_TRUE(IsFinishedJobState(JobState::kSucceeded));
     EXPECT_TRUE(IsFinishedJobState(JobState::kFailed));
     EXPECT_TRUE(IsFinishedJobState(JobState::kHalted));
 }
 
-TEST(JobStates, UnfinishedStates) {
+TEST_F(JobStatesTest, UnfinishedStates) {
     EXPECT_FALSE(IsFinishedJobState(JobState::kInitial));
     EXPECT_FALSE(IsFinishedJobState(JobState::kPaused));
     EXPECT_FALSE(IsFinishedJobState(JobState::kStepping));

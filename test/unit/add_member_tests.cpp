@@ -30,7 +30,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(AddMember, Setup)
+class AddMemberTest : public ::testing::Test
+{
+};
+
+TEST_F(AddMemberTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("AddMember");
@@ -44,7 +48,7 @@ TEST(AddMember, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(AddMember, AddedUint8Successfully)
+TEST_F(AddMemberTest, AddedUint8Successfully)
 {
   const std::string body{
       R"(
@@ -70,7 +74,7 @@ TEST(AddMember, AddedUint8Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedInt8Successfully)
+TEST_F(AddMemberTest, AddedInt8Successfully)
 {
   const std::string body{
       R"(
@@ -96,7 +100,7 @@ TEST(AddMember, AddedInt8Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedUint16Successfully)
+TEST_F(AddMemberTest, AddedUint16Successfully)
 {
   const std::string body{
       R"(
@@ -122,7 +126,7 @@ TEST(AddMember, AddedUint16Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedInt16Successfully)
+TEST_F(AddMemberTest, AddedInt16Successfully)
 {
   const std::string body{
       R"(
@@ -148,7 +152,7 @@ TEST(AddMember, AddedInt16Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedUint32Successfully)
+TEST_F(AddMemberTest, AddedUint32Successfully)
 {
   const std::string body{
       R"(
@@ -174,7 +178,7 @@ TEST(AddMember, AddedUint32Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedInt32Successfully)
+TEST_F(AddMemberTest, AddedInt32Successfully)
 {
   const std::string body{
       R"(
@@ -200,7 +204,7 @@ TEST(AddMember, AddedInt32Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedUint64Successfully)
+TEST_F(AddMemberTest, AddedUint64Successfully)
 {
   const std::string body{
       R"(
@@ -226,7 +230,7 @@ TEST(AddMember, AddedUint64Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedInt64Successfully)
+TEST_F(AddMemberTest, AddedInt64Successfully)
 {
   const std::string body{
       R"(
@@ -252,7 +256,7 @@ TEST(AddMember, AddedInt64Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedFloat32Successfully)
+TEST_F(AddMemberTest, AddedFloat32Successfully)
 {
   const std::string body{
       R"(
@@ -278,7 +282,7 @@ TEST(AddMember, AddedFloat32Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedFloat64Successfully)
+TEST_F(AddMemberTest, AddedFloat64Successfully)
 {
   const std::string body{
       R"(
@@ -304,7 +308,7 @@ TEST(AddMember, AddedFloat64Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedChar8Successfully)
+TEST_F(AddMemberTest, AddedChar8Successfully)
 {
   const std::string body{
       R"(
@@ -330,7 +334,7 @@ TEST(AddMember, AddedChar8Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedBoolSuccessfully)
+TEST_F(AddMemberTest, AddedBoolSuccessfully)
 {
   const std::string body{
       R"(
@@ -356,7 +360,7 @@ TEST(AddMember, AddedBoolSuccessfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedUint32ToArraySuccessfully)
+TEST_F(AddMemberTest, AddedUint32ToArraySuccessfully)
 {
   const std::string body{
       R"(
@@ -382,7 +386,7 @@ TEST(AddMember, AddedUint32ToArraySuccessfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedToMultiLevelStructSuccessfully)
+TEST_F(AddMemberTest, AddedToMultiLevelStructSuccessfully)
 {
   const std::string body{
       R"(
@@ -408,7 +412,7 @@ TEST(AddMember, AddedToMultiLevelStructSuccessfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, AddedFromAndToMultiLevelStructSuccessfully)
+TEST_F(AddMemberTest, AddedFromAndToMultiLevelStructSuccessfully)
 {
   const std::string body{
       R"(
@@ -434,7 +438,7 @@ TEST(AddMember, AddedFromAndToMultiLevelStructSuccessfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailMissingVariable)
+TEST_F(AddMemberTest, FailMissingVariable)
 {
   const std::string body{
       R"(
@@ -459,7 +463,7 @@ TEST(AddMember, FailMissingVariable)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailVariableNonStruct)
+TEST_F(AddMemberTest, FailVariableNonStruct)
 {
   const std::string body{
       R"(
@@ -483,7 +487,7 @@ TEST(AddMember, FailVariableNonStruct)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailEmptyMemberName)
+TEST_F(AddMemberTest, FailEmptyMemberName)
 {
   const std::string body{
       R"(
@@ -508,7 +512,7 @@ TEST(AddMember, FailEmptyMemberName)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailInvalidMemberName)
+TEST_F(AddMemberTest, FailInvalidMemberName)
 {
   const std::string body{
       R"(
@@ -533,7 +537,7 @@ TEST(AddMember, FailInvalidMemberName)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailMemberAlreadyExists)
+TEST_F(AddMemberTest, FailMemberAlreadyExists)
 {
   const std::string body{
       R"(
@@ -558,7 +562,7 @@ TEST(AddMember, FailMemberAlreadyExists)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailTypeLockedDynamicTypeExplicitlyDefined)
+TEST_F(AddMemberTest, FailTypeLockedDynamicTypeExplicitlyDefined)
 {
   const std::string body{
       R"(
@@ -583,7 +587,7 @@ TEST(AddMember, FailTypeLockedDynamicTypeExplicitlyDefined)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailTypeLockedDynamicTypeImplicitlyDefined)
+TEST_F(AddMemberTest, FailTypeLockedDynamicTypeImplicitlyDefined)
 {
   const std::string body{
       R"(
@@ -607,7 +611,7 @@ TEST(AddMember, FailTypeLockedDynamicTypeImplicitlyDefined)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddMember, FailAddToStructInArrayOfStructs)
+TEST_F(AddMemberTest, FailAddToStructInArrayOfStructs)
 {
   const std::string body{
       R"(
@@ -631,10 +635,6 @@ TEST(AddMember, FailAddToStructInArrayOfStructs)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
-
-class AddMemberTest : public ::testing::Test
-{
-};
 
 // Execution fails when the output variable is not present in the workspace.
 TEST_F(AddMemberTest, FailOutputVariableNotFound)

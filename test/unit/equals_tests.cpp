@@ -31,7 +31,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Equals, Setup)
+class EqualsTest : public ::testing::Test
+{
+};
+
+TEST_F(EqualsTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Equals");
@@ -43,7 +47,7 @@ TEST(Equals, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(Equals, Equals_success)
+TEST_F(EqualsTest, Equals_success)
 {
   const std::string body{R"(
     <Equals leftVar="a" rightVar="b"/>
@@ -60,7 +64,7 @@ TEST(Equals, Equals_success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Equals, Equals_failure)
+TEST_F(EqualsTest, Equals_failure)
 {
   const std::string body{R"(
     <Equals leftVar="a" rightVar="b"/>

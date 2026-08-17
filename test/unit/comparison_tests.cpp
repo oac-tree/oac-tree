@@ -31,7 +31,23 @@
 
 using namespace sup::oac_tree;
 
-TEST(GreaterThan, Setup)
+class GreaterThanTest : public ::testing::Test
+{
+};
+
+class GreaterThanOrEqualTest : public ::testing::Test
+{
+};
+
+class LessThanTest : public ::testing::Test
+{
+};
+
+class LessThanOrEqualTest : public ::testing::Test
+{
+};
+
+TEST_F(GreaterThanTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("GreaterThan");
@@ -43,7 +59,7 @@ TEST(GreaterThan, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(GreaterThan, Success)
+TEST_F(GreaterThanTest, Success)
 {
   const std::string body{R"(
     <GreaterThan leftVar="a" rightVar="b"/>
@@ -60,7 +76,7 @@ TEST(GreaterThan, Success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
 }
 
-TEST(GreaterThan, MixedSignedness)
+TEST_F(GreaterThanTest, MixedSignedness)
 {
   {
     // uint8 and int16
@@ -96,7 +112,7 @@ TEST(GreaterThan, MixedSignedness)
   }
 }
 
-TEST(GreaterThan, Failure)
+TEST_F(GreaterThanTest, Failure)
 {
   {
     const std::string body{R"(
@@ -130,7 +146,7 @@ TEST(GreaterThan, Failure)
   }
 }
 
-TEST(GreaterThanOrEqual, EqualSuccess)
+TEST_F(GreaterThanOrEqualTest, EqualSuccess)
 {
   const std::string body{R"(
     <GreaterThanOrEqual leftVar="a" rightVar="b"/>
@@ -147,7 +163,7 @@ TEST(GreaterThanOrEqual, EqualSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
 }
 
-TEST(LessThan, Setup)
+TEST_F(LessThanTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("LessThan");
@@ -159,7 +175,7 @@ TEST(LessThan, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(LessThan, Success)
+TEST_F(LessThanTest, Success)
 {
   const std::string body{R"(
     <LessThan leftVar="a" rightVar="b"/>
@@ -176,7 +192,7 @@ TEST(LessThan, Success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
 }
 
-TEST(LessThan, MixedSignedness)
+TEST_F(LessThanTest, MixedSignedness)
 {
   {
     // uint8 and int16
@@ -212,7 +228,7 @@ TEST(LessThan, MixedSignedness)
   }
 }
 
-TEST(LessThan, Failure)
+TEST_F(LessThanTest, Failure)
 {
   {
     const std::string body{R"(
@@ -246,7 +262,7 @@ TEST(LessThan, Failure)
   }
 }
 
-TEST(LessThanOrEqual, EqualSuccess)
+TEST_F(LessThanOrEqualTest, EqualSuccess)
 {
   const std::string body{R"(
     <LessThanOrEqual leftVar="a" rightVar="b"/>

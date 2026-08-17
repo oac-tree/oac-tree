@@ -31,7 +31,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Decrement, Setup)
+class DecrementTest : public ::testing::Test
+{
+};
+
+TEST_F(DecrementTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Decrement");
@@ -41,7 +45,7 @@ TEST(Decrement, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(Decrement, DecrementSuccess)
+TEST_F(DecrementTest, DecrementSuccess)
 {
   const std::string body{
     R"(
@@ -62,7 +66,7 @@ TEST(Decrement, DecrementSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Decrement, DecrementFailure)
+TEST_F(DecrementTest, DecrementFailure)
 {
   const std::string body{
     R"(
@@ -83,7 +87,7 @@ TEST(Decrement, DecrementFailure)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Decrement, DecrementFloatSuccess)
+TEST_F(DecrementTest, DecrementFloatSuccess)
 {
   const std::string body{
     R"(
@@ -104,7 +108,7 @@ TEST(Decrement, DecrementFloatSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Decrement, DecrementStringFailure)
+TEST_F(DecrementTest, DecrementStringFailure)
 {
   const std::string body{
     R"(
@@ -123,7 +127,7 @@ TEST(Decrement, DecrementStringFailure)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Decrement, DecrementBoolFailure)
+TEST_F(DecrementTest, DecrementBoolFailure)
 {
   const std::string body{
     R"(

@@ -30,7 +30,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(AddElement, Setup)
+class AddElementTest : public ::testing::Test
+{
+};
+
+TEST_F(AddElementTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("AddElement");
@@ -41,7 +45,7 @@ TEST(AddElement, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(AddElement, AddedUint8Successfully)
+TEST_F(AddElementTest, AddedUint8Successfully)
 {
   const std::string body{
       R"(
@@ -68,7 +72,7 @@ TEST(AddElement, AddedUint8Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedInt8Successfully)
+TEST_F(AddElementTest, AddedInt8Successfully)
 {
   const std::string body{
       R"(
@@ -95,7 +99,7 @@ TEST(AddElement, AddedInt8Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedUint16Successfully)
+TEST_F(AddElementTest, AddedUint16Successfully)
 {
   const std::string body{
       R"(
@@ -122,7 +126,7 @@ TEST(AddElement, AddedUint16Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedInt16Successfully)
+TEST_F(AddElementTest, AddedInt16Successfully)
 {
   const std::string body{
       R"(
@@ -149,7 +153,7 @@ TEST(AddElement, AddedInt16Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedUint32Successfully)
+TEST_F(AddElementTest, AddedUint32Successfully)
 {
   const std::string body{
       R"(
@@ -176,7 +180,7 @@ TEST(AddElement, AddedUint32Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedInt32Successfully)
+TEST_F(AddElementTest, AddedInt32Successfully)
 {
   const std::string body{
       R"(
@@ -203,7 +207,7 @@ TEST(AddElement, AddedInt32Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedUint64Successfully)
+TEST_F(AddElementTest, AddedUint64Successfully)
 {
   const std::string body{
       R"(
@@ -230,7 +234,7 @@ TEST(AddElement, AddedUint64Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedInt64Successfully)
+TEST_F(AddElementTest, AddedInt64Successfully)
 {
   const std::string body{
       R"(
@@ -257,7 +261,7 @@ TEST(AddElement, AddedInt64Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedFloat32Successfully)
+TEST_F(AddElementTest, AddedFloat32Successfully)
 {
   const std::string body{
       R"(
@@ -284,7 +288,7 @@ TEST(AddElement, AddedFloat32Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedFloat64Successfully)
+TEST_F(AddElementTest, AddedFloat64Successfully)
 {
   const std::string body{
       R"(
@@ -311,7 +315,7 @@ TEST(AddElement, AddedFloat64Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedChar8Successfully)
+TEST_F(AddElementTest, AddedChar8Successfully)
 {
   const std::string body{
       R"(
@@ -338,7 +342,7 @@ TEST(AddElement, AddedChar8Successfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedBoolSuccessfully)
+TEST_F(AddElementTest, AddedBoolSuccessfully)
 {
   const std::string body{
       R"(
@@ -365,7 +369,7 @@ TEST(AddElement, AddedBoolSuccessfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, AddedComplexStructureSuccessfully)
+TEST_F(AddElementTest, AddedComplexStructureSuccessfully)
 {
   const std::string body{
       R"(
@@ -415,7 +419,7 @@ TEST(AddElement, AddedComplexStructureSuccessfully)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, FailMismatchedType)
+TEST_F(AddElementTest, FailMismatchedType)
 {
   const std::string body{
       R"(
@@ -442,7 +446,7 @@ TEST(AddElement, FailMismatchedType)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, FailMismatchedComplexStructureType)
+TEST_F(AddElementTest, FailMismatchedComplexStructureType)
 {
   const std::string body{
       R"(
@@ -491,7 +495,7 @@ TEST(AddElement, FailMismatchedComplexStructureType)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, FailTypeLockedDynamicTypeExplicitlyDefined)
+TEST_F(AddElementTest, FailTypeLockedDynamicTypeExplicitlyDefined)
 {
   const std::string body{
       R"(
@@ -518,7 +522,7 @@ TEST(AddElement, FailTypeLockedDynamicTypeExplicitlyDefined)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(AddElement, FailTypeLockedDynamicTypeImplicitlyDefined)
+TEST_F(AddElementTest, FailTypeLockedDynamicTypeImplicitlyDefined)
 {
   const std::string body{
       R"(
@@ -543,10 +547,6 @@ TEST(AddElement, FailTypeLockedDynamicTypeImplicitlyDefined)
   ASSERT_TRUE(proc.get() != nullptr);
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
-
-class AddElementTest : public ::testing::Test
-{
-};
 
 // Execution fails when the input variable is not present in the workspace.
 TEST_F(AddElementTest, FailInputVariableNotFound)

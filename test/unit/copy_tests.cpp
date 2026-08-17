@@ -37,7 +37,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Copy, Setup)
+class CopyTest : public ::testing::Test
+{
+};
+
+TEST_F(CopyTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Copy");
@@ -49,7 +53,7 @@ TEST(Copy, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(Copy, Success)
+TEST_F(CopyTest, Success)
 {
   const std::string body{R"(
     <Copy name="copy_test" inputVar="in_var" outputVar="out_var"/>
@@ -66,7 +70,7 @@ TEST(Copy, Success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Copy, ArrayCopy)
+TEST_F(CopyTest, ArrayCopy)
 {
   const std::string body{R"(
     <Sequence>
@@ -93,7 +97,7 @@ TEST(Copy, ArrayCopy)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Copy, MissingInputVariable)
+TEST_F(CopyTest, MissingInputVariable)
 {
   const std::string body{R"(
     <Copy name="copy_test" inputVar="in_var" outputVar="out_var"/>
@@ -107,7 +111,7 @@ TEST(Copy, MissingInputVariable)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(Copy, MissingOutputVariable)
+TEST_F(CopyTest, MissingOutputVariable)
 {
   const std::string body{R"(
     <Copy name="copy_test" inputVar="in_var" outputVar="out_var"/>
@@ -123,7 +127,7 @@ TEST(Copy, MissingOutputVariable)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(Copy, IncompatibleVariables)
+TEST_F(CopyTest, IncompatibleVariables)
 {
   const std::string body{R"(
     <Copy name="copy_test" inputVar="in_var" outputVar="out_var"/>

@@ -31,7 +31,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Increment, Setup)
+class IncrementTest : public ::testing::Test
+{
+};
+
+TEST_F(IncrementTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Increment");
@@ -41,7 +45,7 @@ TEST(Increment, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(Increment, IncrementSuccess)
+TEST_F(IncrementTest, IncrementSuccess)
 {
   const std::string body{
     R"(
@@ -62,7 +66,7 @@ TEST(Increment, IncrementSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Increment, IncrementFailure)
+TEST_F(IncrementTest, IncrementFailure)
 {
   const std::string body{
     R"(
@@ -83,7 +87,7 @@ TEST(Increment, IncrementFailure)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Increment, IncrementFloatSuccess)
+TEST_F(IncrementTest, IncrementFloatSuccess)
 {
   const std::string body{
     R"(
@@ -104,7 +108,7 @@ TEST(Increment, IncrementFloatSuccess)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Increment, IncrementStringFailure)
+TEST_F(IncrementTest, IncrementStringFailure)
 {
   const std::string body{
     R"(
@@ -123,7 +127,7 @@ TEST(Increment, IncrementStringFailure)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Increment, IncrementBoolFailure)
+TEST_F(IncrementTest, IncrementBoolFailure)
 {
   const std::string body{
     R"(

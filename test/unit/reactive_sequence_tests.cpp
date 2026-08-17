@@ -62,14 +62,18 @@ const std::string ReactiveSequenceString =
 </Procedure>
 )RAW";
 
-TEST(ReactiveSequence, ReactiveProcedure)
+class ReactiveSequenceTest : public ::testing::Test
+{
+};
+
+TEST_F(ReactiveSequenceTest, ReactiveProcedure)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(ReactiveSequenceString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ReactiveSequence, Setup)
+TEST_F(ReactiveSequenceTest, Setup)
 {
   auto reactive_seq = GlobalInstructionRegistry().Create("ReactiveSequence");
   ASSERT_NE(reactive_seq.get(), nullptr);

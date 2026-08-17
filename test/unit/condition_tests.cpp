@@ -52,7 +52,11 @@ static const sup::dto::char8 *conditionTable[][14] = {
      "[{\"field1\":1}, {\"field1\":0}]", "c", "false", NULL},
     {NULL}};
 
-TEST(Condition, Default)
+class ConditionTest : public ::testing::Test
+{
+};
+
+TEST_F(ConditionTest, Default)
 {
   const std::string body{R"(
     <Sequence>
@@ -88,7 +92,7 @@ TEST(Condition, Default)
   EXPECT_EQ(proc->GetStatus(), ExecutionStatus::SUCCESS);
 }
 
-TEST(Condition, DifferentTypes)
+TEST_F(ConditionTest, DifferentTypes)
 {
   std::size_t i = 0u;
   while ((conditionTable[i][0] != NULL))
@@ -124,7 +128,7 @@ TEST(Condition, DifferentTypes)
   }
 }
 
-TEST(Condition, Setup)
+TEST_F(ConditionTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Condition");
@@ -134,7 +138,7 @@ TEST(Condition, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(Condition, NonScalarVariable_success)
+TEST_F(ConditionTest, NonScalarVariable_success)
 {
   const std::string body{R"(
     <Repeat maxCount="10">
@@ -152,7 +156,7 @@ TEST(Condition, NonScalarVariable_success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Condition, NonScalarVariable_failure)
+TEST_F(ConditionTest, NonScalarVariable_failure)
 {
   const std::string body{R"(
     <Repeat maxCount="10">
@@ -170,7 +174,7 @@ TEST(Condition, NonScalarVariable_failure)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(Condition, NoSuchVariable_name)
+TEST_F(ConditionTest, NoSuchVariable_name)
 {
   const std::string body{R"(
     <Repeat maxCount="10">
@@ -185,7 +189,7 @@ TEST(Condition, NoSuchVariable_name)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
 }
 
-TEST(Condition, NoSuchVariable_attr)
+TEST_F(ConditionTest, NoSuchVariable_attr)
 {
   const std::string body{R"(
     <Repeat maxCount="10">

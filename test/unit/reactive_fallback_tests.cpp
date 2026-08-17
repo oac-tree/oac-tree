@@ -97,14 +97,18 @@ const std::string ReactiveFallbackString =
 </Procedure>
 )RAW";
 
-TEST(ReactiveFallback, ReactiveProcedure)
+class ReactiveFallbackTest : public ::testing::Test
+{
+};
+
+TEST_F(ReactiveFallbackTest, ReactiveProcedure)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(ReactiveFallbackString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ReactiveFallback, Setup)
+TEST_F(ReactiveFallbackTest, Setup)
 {
   auto reactive_fb = GlobalInstructionRegistry().Create("ReactiveFallback");
   ASSERT_NE(reactive_fb.get(), nullptr);
@@ -119,7 +123,7 @@ TEST(ReactiveFallback, Setup)
   EXPECT_NO_THROW(reactive_fb->Setup(proc));
 }
 
-TEST(ReactiveFallback, RequireNextInstruction)
+TEST_F(ReactiveFallbackTest, RequireNextInstruction)
 {
   auto reactive_fb = GlobalInstructionRegistry().Create("ReactiveFallback");
   auto child2 = GlobalInstructionRegistry().Create("Fail");
@@ -143,7 +147,7 @@ TEST(ReactiveFallback, RequireNextInstruction)
   EXPECT_TRUE(WaitForState(JobState::kSucceeded, monitor, 2));
 }
 
-TEST(ReactiveFallback, TestAppMonitor)
+TEST_F(ReactiveFallbackTest, TestAppMonitor)
 {
   auto reactive_fb = GlobalInstructionRegistry().Create("ReactiveFallback");
   auto child2 = GlobalInstructionRegistry().Create("Fail");

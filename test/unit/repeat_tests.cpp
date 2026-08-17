@@ -32,7 +32,11 @@
 
 using namespace sup::oac_tree;
 
-TEST(Repeat, Setup)
+class RepeatTest : public ::testing::Test
+{
+};
+
+TEST_F(RepeatTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Repeat");
@@ -46,7 +50,7 @@ TEST(Repeat, Setup)
   EXPECT_THROW(instr->Setup(proc), InstructionSetupException);
 }
 
-TEST(Repeat, Registration)
+TEST_F(RepeatTest, Registration)
 {
   InstructionRegistry registry = GlobalInstructionRegistry();
   auto names = registry.RegisteredInstructionNames();
@@ -54,7 +58,7 @@ TEST(Repeat, Registration)
   ASSERT_TRUE(it != names.end());
 }
 
-TEST(Repeat, Procedure_success)
+TEST_F(RepeatTest, Procedure_success)
 {
   const std::string body{R"(
     <Repeat maxCount="10">
@@ -72,7 +76,7 @@ TEST(Repeat, Procedure_success)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 10);
 }
 
-TEST(Repeat, Negative_limit_success)
+TEST_F(RepeatTest, Negative_limit_success)
 {
   const std::string body{R"(
   <ForceSuccess isRoot="true">
@@ -96,7 +100,7 @@ TEST(Repeat, Negative_limit_success)
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Repeat, Procedure_failure)
+TEST_F(RepeatTest, Procedure_failure)
 {
   const std::string body{R"(
     <Repeat maxCount="10">
@@ -116,7 +120,7 @@ TEST(Repeat, Procedure_failure)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 1);
 }
 
-TEST(Repeat, Procedure_attribute)
+TEST_F(RepeatTest, Procedure_attribute)
 {
   const std::string body{R"(
     <Repeat maxCount="undefined">
@@ -135,7 +139,7 @@ TEST(Repeat, Procedure_attribute)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 0);
 }
 
-TEST(Repeat, VariableAttribute)
+TEST_F(RepeatTest, VariableAttribute)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -154,7 +158,7 @@ R"RAW(
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 5);
 }
 
-TEST(Repeat, VariableAttributeWrongType)
+TEST_F(RepeatTest, VariableAttributeWrongType)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
@@ -173,7 +177,7 @@ R"RAW(
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 0);
 }
 
-TEST(Repeat, VariableAttributeNotPresent)
+TEST_F(RepeatTest, VariableAttributeNotPresent)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{

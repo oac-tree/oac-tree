@@ -50,7 +50,11 @@ static ExecutionStatus statuses[] = {
   ExecutionStatus::FAILURE,
 };
 
-TEST(Choice, Default)  // Static initialisation
+class ChoiceTest : public ::testing::Test
+{
+};
+
+TEST_F(ChoiceTest, Default)  // Static initialisation
 {
   const std::string body{R"(
    <Choice varName="sel">
@@ -105,7 +109,7 @@ TEST(Choice, Default)  // Static initialisation
   }
 }
 
-TEST(Choice, Setup)
+TEST_F(ChoiceTest, Setup)
 {
   Procedure proc;
   auto instr = GlobalInstructionRegistry().Create("Choice");
@@ -119,7 +123,7 @@ TEST(Choice, Setup)
   EXPECT_NO_THROW(instr->Setup(proc));
 }
 
-TEST(Choice, ArraySuccess)
+TEST_F(ChoiceTest, ArraySuccess)
 {
   const std::string body{R"(
     <Choice varName="choice">
@@ -142,7 +146,7 @@ TEST(Choice, ArraySuccess)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 3);
 }
 
-TEST(Choice, ArrayFailure)
+TEST_F(ChoiceTest, ArrayFailure)
 {
   const std::string body{R"(
     <Choice varName="choice">
@@ -167,7 +171,7 @@ TEST(Choice, ArrayFailure)
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 3);
 }
 
-TEST(Choice, NoSuchVariable)
+TEST_F(ChoiceTest, NoSuchVariable)
 {
   const std::string body{R"(
     <Choice varName="undefined">"
@@ -184,7 +188,7 @@ TEST(Choice, NoSuchVariable)
   EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(Choice, NoAttribute)
+TEST_F(ChoiceTest, NoAttribute)
 {
   const std::string body{R"(
     <Choice>"

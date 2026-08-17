@@ -100,35 +100,39 @@ const std::string ProcedureParallelBuiltinString =
 </Procedure>
 )RAW";
 
-TEST(ParallelSequence, Procedure_sequence)
+class ParallelSequenceTest : public ::testing::Test
+{
+};
+
+TEST_F(ParallelSequenceTest, Procedure_sequence)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(ProcedureSequenceString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ParallelSequence, Procedure_parallel)
+TEST_F(ParallelSequenceTest, Procedure_parallel)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(ProcedureParallelString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ParallelSequence, FailureThreshold)
+TEST_F(ParallelSequenceTest, FailureThreshold)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(ProcedureParallelFailureThresholdString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ParallelSequence, WithBuiltinCode)
+TEST_F(ParallelSequenceTest, WithBuiltinCode)
 {
   sup::UnitTestHelper::EmptyUserInterface ui;
   auto proc = ParseProcedureString(ProcedureParallelBuiltinString);
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
 }
 
-TEST(ParallelSequence, SetupImpl_thresholds)
+TEST_F(ParallelSequenceTest, SetupImpl_thresholds)
 {
   auto parallel = GlobalInstructionRegistry().Create("ParallelSequence");
   ASSERT_NE(parallel.get(), nullptr);

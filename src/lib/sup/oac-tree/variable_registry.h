@@ -47,12 +47,6 @@ public:
 
   VariableRegistry() = default;
 
-  // Copy/move construction/assignment
-  VariableRegistry(const VariableRegistry& other) = default;
-  VariableRegistry(VariableRegistry&& other) = delete;
-  VariableRegistry& operator=(const VariableRegistry& other) = default;
-  VariableRegistry& operator=(VariableRegistry&& other) = delete;
-
   /**
    * @brief Register a variable.
    *

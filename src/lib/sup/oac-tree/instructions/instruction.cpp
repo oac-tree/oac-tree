@@ -122,7 +122,8 @@ void Instruction::ExecuteSingle(UserInterface& ui, Workspace& ws)
   Preamble(ui, ws);
   if (NeedsExecute(GetStatus()) && !IsHaltRequested())
   {
-    SetStatus(ExecuteSingleImpl(ui, ws), ui);
+    const ExecutionStatus new_status = ExecuteSingleImpl(ui, ws);
+    SetStatus(new_status, ui);
   }
 }
 

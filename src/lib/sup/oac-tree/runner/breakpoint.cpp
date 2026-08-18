@@ -31,8 +31,6 @@ Breakpoint::Breakpoint(const Instruction* instruction)
   : m_instruction{instruction}
 {}
 
-Breakpoint::~Breakpoint() = default;
-
 const Instruction* Breakpoint::GetInstruction() const
 {
   return m_instruction;

@@ -32,8 +32,6 @@ TypeRegistrationInfo::TypeRegistrationInfo(RegistrationMode mode, const std::str
   , m_str{str}
 {}
 
-TypeRegistrationInfo::~TypeRegistrationInfo() = default;
-
 TypeRegistrationInfo::RegistrationMode TypeRegistrationInfo::GetRegistrationMode() const
 {
   return m_mode;

@@ -41,14 +41,6 @@ InstructionTree::InstructionTree(const Instruction* instruction)
   : m_instruction{instruction}
 {}
 
-InstructionTree::~InstructionTree()
-{
-  for (auto tree : m_children)
-  {
-    delete tree;
-  }
-}
-
 bool InstructionTree::IsEmpty() const
 {
   return m_instruction == nullptr;
@@ -61,14 +53,14 @@ const Instruction* InstructionTree::GetInstruction() const
 
 InstructionTree* InstructionTree::AddChildInstruction(const Instruction* instruction)
 {
-  m_children.push_back(new InstructionTree{instruction});
-  return m_children.back();
+  m_children.push_back(std::make_unique<InstructionTree>(instruction));
+  return m_children.back().get();
 }
 
 std::vector<const Instruction*> InstructionTree::GetChildInstructions() const
 {
   std::vector<const Instruction*> result;
-  auto op = [](InstructionTree* tree) {
+  auto op = [](const std::unique_ptr<InstructionTree>& tree) {
     return tree->GetInstruction();
   };
   (void)std::transform(m_children.begin(), m_children.end(), std::back_inserter(result), op);
@@ -77,7 +69,13 @@ std::vector<const Instruction*> InstructionTree::GetChildInstructions() const
 
 std::vector<InstructionTree*> InstructionTree::GetChildren() const
 {
-  return m_children;
+  std::vector<InstructionTree*> result;
+  result.reserve(m_children.size());
+  for (const auto& child : m_children)
+  {
+    result.push_back(child.get());
+  }
+  return result;
 }
 
 InstructionTree CreateFullInstructionTree(const Instruction* root)

@@ -35,8 +35,6 @@ DocumentationEntry::DocumentationEntry(std::map<std::string, std::string> doc_ma
   : m_doc_map{std::move(doc_map)}
 {}
 
-DocumentationEntry::~DocumentationEntry() = default;
-
 std::string DocumentationEntry::GetField(const std::string& field_name,
                                          const std::string& default_val) const
 {

@@ -133,7 +133,7 @@ std::set<std::string> GetAllPluginNames(const InstructionRegistry& registry)
     const auto plugin_name = doc.GetField(Constants::INSTR_DOC_PLUGIN_NAME);
     if (!plugin_name.empty() && (plugin_name != Constants::DOC_CORE_LIBRARY_NAME))
     {
-      result.insert(plugin_name);
+      (void)result.insert(plugin_name);
     }
   }
   return result;

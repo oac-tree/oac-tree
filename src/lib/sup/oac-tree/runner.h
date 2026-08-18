@@ -178,7 +178,6 @@ class TimeoutWhenRunning
 {
 public:
   explicit TimeoutWhenRunning(sup::dto::int64 ns);
-  ~TimeoutWhenRunning();
 
   void operator()(const Procedure& proc) const;
 private:

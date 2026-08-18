@@ -47,7 +47,6 @@ public:
     kJSONString
   };
   TypeRegistrationInfo(RegistrationMode mode, const std::string& str);
-  ~TypeRegistrationInfo();
 
   RegistrationMode GetRegistrationMode() const;
   std::string GetString() const;

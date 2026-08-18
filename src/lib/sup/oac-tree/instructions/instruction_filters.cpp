@@ -46,8 +46,6 @@ AncestorsActiveFilter::AncestorsActiveFilter(std::vector<sup::dto::uint32> paren
   ValidateParentIndices();
 }
 
-AncestorsActiveFilter::~AncestorsActiveFilter() = default;
-
 std::set<sup::dto::uint32> AncestorsActiveFilter::operator()(
   const std::set<sup::dto::uint32>& input_set) const
 {

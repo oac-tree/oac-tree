@@ -41,13 +41,6 @@ class DocumentationEntry
 public:
   DocumentationEntry();
   explicit DocumentationEntry(std::map<std::string, std::string> doc_map);
-  ~DocumentationEntry();
-
-  // Copy/move construction/assignment
-  DocumentationEntry(const DocumentationEntry& other) = default;
-  DocumentationEntry(DocumentationEntry&& other) noexcept = default;
-  DocumentationEntry& operator=(const DocumentationEntry& other) = default;
-  DocumentationEntry& operator=(DocumentationEntry&& other) noexcept = default;
 
   /**
    * @brief Get the string entry referred to by a specific key.

@@ -23,6 +23,7 @@
 #ifndef SUP_OAC_TREE_INSTRUCTION_TREE_H_
 #define SUP_OAC_TREE_INSTRUCTION_TREE_H_
 
+#include <memory>
 #include <vector>
 
 namespace sup
@@ -40,12 +41,6 @@ class InstructionTree
 public:
   explicit InstructionTree(const Instruction* instruction);
 
-  InstructionTree(const InstructionTree&) = default;
-  InstructionTree(InstructionTree&&) = default;
-  InstructionTree& operator=(const InstructionTree&) = default;
-  InstructionTree& operator=(InstructionTree&&) = default;
-  ~InstructionTree();
-
   bool IsEmpty() const;
 
   const Instruction* GetInstruction() const;
@@ -58,7 +53,7 @@ public:
 
 private:
   const Instruction* m_instruction;
-  std::vector<InstructionTree*> m_children;
+  std::vector<std::unique_ptr<InstructionTree>> m_children;
 };
 
 /**

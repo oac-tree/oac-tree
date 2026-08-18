@@ -48,12 +48,6 @@ public:
 
   InstructionRegistry() = default;
 
-  // Copy/move construction/assignment
-  InstructionRegistry(const InstructionRegistry& other) = default;
-  InstructionRegistry(InstructionRegistry&& other) = delete;
-  InstructionRegistry& operator=(const InstructionRegistry& other) = default;
-  InstructionRegistry& operator=(InstructionRegistry&& other) = delete;
-
   /**
    * @brief Register an instruction.
    *

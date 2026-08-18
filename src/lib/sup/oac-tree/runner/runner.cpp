@@ -197,8 +197,6 @@ TimeoutWhenRunning::TimeoutWhenRunning(sup::dto::int64 ns)
   : m_timeout_ns{ns}
 {}
 
-TimeoutWhenRunning::~TimeoutWhenRunning() = default;
-
 void TimeoutWhenRunning::operator()(const Procedure& proc) const
 {
   if (proc.GetStatus() == ExecutionStatus::RUNNING && m_timeout_ns > 0)

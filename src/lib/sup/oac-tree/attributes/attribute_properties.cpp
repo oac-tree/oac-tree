@@ -33,8 +33,6 @@ AttributeProperties::AttributeProperties(const sup::dto::AnyType& value_type)
   , m_category{AttributeCategory::kLiteral}
 {}
 
-AttributeProperties::~AttributeProperties() = default;
-
 sup::dto::AnyType AttributeProperties::GetType() const
 {
   return m_value_type;

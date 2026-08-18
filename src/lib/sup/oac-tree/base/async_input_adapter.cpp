@@ -161,13 +161,12 @@ UserInputReply AsyncInputAdapter::GetReply(const Future& token)
   return reply;
 }
 
-void AsyncInputAdapter::CancelInputRequest(const Future& token)
+void AsyncInputAdapter::CancelInputRequest(sup::dto::uint64 id)
 {
-  if (!token.IsValid())
+  if (id == 0)
   {
     return;
   }
-  const auto id = token.GetId();
   auto req_pred = [id](const RequestEntry& req){
     return req.first == id;
   };
@@ -201,9 +200,9 @@ AsyncInputAdapter::Future::Future(AsyncInputAdapter& input_handler, sup::dto::ui
 
 AsyncInputAdapter::Future::~Future()
 {
-  if (IsValid())
+  if (m_id != 0)
   {
-    m_input_handler.CancelInputRequest(*this);
+    m_input_handler.CancelInputRequest(m_id);
   }
 }
 

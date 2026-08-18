@@ -72,7 +72,7 @@ private:
   UserInputReply GetReply(const Future& token);
 
   // cancel a user input request
-  void CancelInputRequest(const Future& token);
+  void CancelInputRequest(sup::dto::uint64 id);
 
   InputFunction m_input_func;
   InterruptFunction m_interrupt_func;

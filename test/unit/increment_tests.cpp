@@ -25,11 +25,12 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class IncrementTest : public ::testing::Test
 {
@@ -58,12 +59,7 @@ TEST_F(IncrementTest, IncrementSuccess)
         <Local name="b" type='{"type":"uint8"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(IncrementTest, IncrementFailure)
@@ -79,12 +75,7 @@ TEST_F(IncrementTest, IncrementFailure)
         <Local name="b" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(IncrementTest, IncrementFloatSuccess)
@@ -100,12 +91,7 @@ TEST_F(IncrementTest, IncrementFloatSuccess)
         <Local name="b" type='{"type":"float32"}' value='5' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(IncrementTest, IncrementStringFailure)
@@ -119,12 +105,7 @@ TEST_F(IncrementTest, IncrementStringFailure)
         <Local name="a" type='{"type":"string"}' value='"fail"' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(IncrementTest, IncrementBoolFailure)
@@ -138,12 +119,7 @@ TEST_F(IncrementTest, IncrementBoolFailure)
         <Local name="a" type='{"type":"bool"}' value='true' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 class IncrementFailureTest : public ::testing::Test
@@ -162,10 +138,5 @@ TEST_F(IncrementFailureTest, MissingVariable)
         <Local name="a" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }

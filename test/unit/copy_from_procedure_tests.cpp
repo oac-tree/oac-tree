@@ -25,13 +25,14 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/generic_utils.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <sup/xml/exceptions.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 const std::string kTestExternalProcedureFilename = "test_copy_from_procedure.xml";
 
@@ -88,10 +89,7 @@ TEST_F(CopyFromProcedureTest, MissingInputVar)
         <Local name="c" type='{"type":"uint16"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(CopyFromProcedureTest, MissingOutputVar)
@@ -102,10 +100,7 @@ TEST_F(CopyFromProcedureTest, MissingOutputVar)
         <Local name="c" type='{"type":"uint16"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(CopyFromProcedureTest, Success)
@@ -116,10 +111,7 @@ TEST_F(CopyFromProcedureTest, Success)
         <Local name="c" type='{"type":"uint16"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(CopyFromProcedureTest, SuccessBothWays)
@@ -139,10 +131,7 @@ TEST_F(CopyFromProcedureTest, SuccessBothWays)
         <Local name="result" type='{"type":"uint16"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 CopyFromProcedureTest::CopyFromProcedureTest()

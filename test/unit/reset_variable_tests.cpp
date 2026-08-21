@@ -25,11 +25,12 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class ResetVariableTest : public ::testing::Test
 {
@@ -59,12 +60,7 @@ TEST_F(ResetVariableTest, CopyWithReset)
         <Local name="b" type='{"type":"string"}' value='"some name"' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(ResetVariableTest, CopyWithResetFailure)
@@ -81,12 +77,7 @@ TEST_F(ResetVariableTest, CopyWithResetFailure)
         <Local name="b" type='{"type":"string"}' value='"some name"' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(ResetVariableTest, CopyWithoutReset)
@@ -102,10 +93,5 @@ TEST_F(ResetVariableTest, CopyWithoutReset)
         <Local name="b" type='{"type":"string"}' value='"some name"' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

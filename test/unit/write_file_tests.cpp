@@ -33,6 +33,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 class WriteFileTest : public ::testing::Test
 {
 protected:
@@ -287,12 +289,7 @@ TEST_F(WriteFileTest, FailFileNameMissingVariable)
         <Local name="input" type='{"type":"uint8"}' value='7'/>
     </Workspace>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 // Execution fails when the target file cannot be written.
@@ -306,10 +303,5 @@ TEST_F(WriteFileTest, FailUnwritablePath)
         <Local name="input" type='{"type":"uint8"}' value='7'/>
     </Workspace>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

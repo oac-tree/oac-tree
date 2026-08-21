@@ -25,13 +25,14 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/generic_utils.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <sup/xml/exceptions.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 const std::string kTestExternalProcedureFilename = "test_copy_to_procedure.xml";
 
@@ -86,10 +87,7 @@ TEST_F(CopyToProcedureTest, MissingInputVar)
         <Local name="c" type='{"type":"uint16"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(CopyToProcedureTest, MissingOutputVar)
@@ -100,10 +98,7 @@ TEST_F(CopyToProcedureTest, MissingOutputVar)
         <Local name="c" type='{"type":"uint16"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(CopyToProcedureTest, Success)
@@ -114,10 +109,7 @@ TEST_F(CopyToProcedureTest, Success)
         <Local name="c" type='{"type":"uint16"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 CopyToProcedureTest::CopyToProcedureTest()

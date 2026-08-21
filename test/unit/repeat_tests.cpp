@@ -32,6 +32,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 class RepeatTest : public ::testing::Test
 {
 };
@@ -92,12 +94,7 @@ TEST_F(RepeatTest, Negative_limit_success)
     <Local name="limit" type='{"type":"int32"}' value="2"/>
   </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(RepeatTest, Procedure_failure)

@@ -27,9 +27,10 @@
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/log_severity.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 const std::string kTestFileName = "test_file_variable.json";
 
@@ -65,12 +66,7 @@ TEST_F(WaitForVariablesTest, WaitForLocalVarsSuccess)
         <Local name="b" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariablesTest, BlockingWaitForLocalVarsSuccess)
@@ -85,12 +81,7 @@ TEST_F(WaitForVariablesTest, BlockingWaitForLocalVarsSuccess)
         <Local name="b" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariablesTest, WaitForLocalVarsWithEmpty)
@@ -106,12 +97,7 @@ TEST_F(WaitForVariablesTest, WaitForLocalVarsWithEmpty)
         <Local name="c"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariablesTest, BlockingWaitForLocalVarsWithEmpty)
@@ -127,12 +113,7 @@ TEST_F(WaitForVariablesTest, BlockingWaitForLocalVarsWithEmpty)
         <Local name="c"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariablesTest, WaitForFileVarsSuccess)
@@ -148,12 +129,7 @@ TEST_F(WaitForVariablesTest, WaitForFileVarsSuccess)
         <File name="file" file="test_file_variable.json"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariablesTest, WaitForFileVarsFailure)
@@ -170,10 +146,7 @@ TEST_F(WaitForVariablesTest, WaitForFileVarsFailure)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
   ASSERT_EQ(ui.m_log_entries.size(), 1);
   auto [severity, message] = ui.m_log_entries.front();
   EXPECT_EQ(severity, log::SUP_SEQ_LOG_WARNING);
@@ -196,10 +169,7 @@ TEST_F(WaitForVariablesTest, WaitForMultipleFileVarsFailure)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
   ASSERT_EQ(ui.m_log_entries.size(), 1);
   auto [severity, message] = ui.m_log_entries.front();
   EXPECT_EQ(severity, log::SUP_SEQ_LOG_WARNING);
@@ -222,12 +192,7 @@ TEST_F(WaitForVariablesTest, BlockingWaitForFileVarsFailure)
         <File name="file" file="does_not_exist.json"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 // A timeout value outside the supported limits makes the instruction fail.
@@ -242,12 +207,7 @@ TEST_F(WaitForVariablesTest, TimeoutOutOfRangeFails)
         <Local name="a" type='{"type":"uint8"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 WaitForVariablesTest::WaitForVariablesTest()

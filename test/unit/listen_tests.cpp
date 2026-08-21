@@ -31,6 +31,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 const sup::dto::AnyValue FixedVarValue{sup::dto::UnsignedInteger16Type,42U};
 
 /**
@@ -380,7 +382,6 @@ R"RAW(
 
 TEST_F(ListenTest, VariableAttribute)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Fallback>
@@ -407,15 +408,11 @@ R"RAW(
     <Local name="force" type='{"type":"bool"}' value='true'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(ListenTest, VariableAttributeWrongType)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <ParallelSequence>
@@ -428,15 +425,11 @@ R"RAW(
     <Local name="force" type='{"type":"string"}' value='"false"'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(ListenTest, VariableAttributeNotPresent)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <ParallelSequence>
@@ -448,10 +441,7 @@ R"RAW(
   <Workspace>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(ListenTest, TriggerOnDisconnect)

@@ -24,13 +24,14 @@
 
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 #include <algorithm>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class ForTest : public ::testing::Test
 {
@@ -73,12 +74,7 @@ TEST_F(ForTest, Success)
     <Local name="i" type='{"type":"uint32"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(ForTest, CastElement)
@@ -95,12 +91,7 @@ TEST_F(ForTest, CastElement)
     <Local name="i" type='{"type":"uint32"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(ForTest, UntypedElementVar)
@@ -117,12 +108,7 @@ TEST_F(ForTest, UntypedElementVar)
     <Local name="i"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(ForTest, EmptyArrayName)
@@ -138,12 +124,7 @@ TEST_F(ForTest, EmptyArrayName)
     <Local name="i" type='{"type":"uint32"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(ForTest, NotAnArray)
@@ -160,12 +141,7 @@ TEST_F(ForTest, NotAnArray)
     <Local name="i" type='{"type":"uint32"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(ForTest, TypeMismatch)
@@ -182,10 +158,5 @@ TEST_F(ForTest, TypeMismatch)
     <Local name="i" type='{"type":"uint16"}' value='0' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

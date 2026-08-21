@@ -28,6 +28,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 class UserChoiceTest : public ::testing::Test
 {
 };
@@ -35,7 +37,6 @@ class UserChoiceTest : public ::testing::Test
 TEST_F(UserChoiceTest, GetUserChoice)
 {
   using sup::UnitTestHelper::CounterInstruction;
-  using sup::UnitTestHelper::TryAndExecute;
 
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -83,7 +84,6 @@ TEST_F(UserChoiceTest, GetUserChoice)
 TEST_F(UserChoiceTest, VariableDescription)
 {
   using sup::UnitTestHelper::CounterInstruction;
-  using sup::UnitTestHelper::TryAndExecute;
 
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -96,18 +96,13 @@ TEST_F(UserChoiceTest, VariableDescription)
     </Workspace>
 )"};
 
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
   ui.SetChoice(0);
-  EXPECT_TRUE(TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body, ui));
 }
 
 TEST_F(UserChoiceTest, VariableDescriptionWrongType)
 {
   using sup::UnitTestHelper::CounterInstruction;
-  using sup::UnitTestHelper::TryAndExecute;
 
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -120,18 +115,13 @@ TEST_F(UserChoiceTest, VariableDescriptionWrongType)
     </Workspace>
 )"};
 
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
   ui.SetChoice(0);
-  EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 TEST_F(UserChoiceTest, VariableDescriptionNotPresent)
 {
   using sup::UnitTestHelper::CounterInstruction;
-  using sup::UnitTestHelper::TryAndExecute;
 
   sup::UnitTestHelper::MockUI ui;
   const std::string body{R"(
@@ -143,12 +133,8 @@ TEST_F(UserChoiceTest, VariableDescriptionNotPresent)
     </Workspace>
 )"};
 
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
   ui.SetChoice(0);
-  EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 class UserChoiceFailureTest : public ::testing::Test
@@ -166,10 +152,5 @@ TEST_F(UserChoiceFailureTest, InvalidFuture)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

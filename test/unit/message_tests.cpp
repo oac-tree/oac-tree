@@ -27,13 +27,14 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/procedure.h>
-#include <sup/oac-tree/sequence_parser.h>
 #include <sup/oac-tree/user_interface.h>
 #include <sup/oac-tree/workspace.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 //! Testing Message instruction.
 class MessageTest : public ::testing::Test
@@ -99,7 +100,6 @@ TEST_F(MessageTest, FromRegistry)
 
 TEST_F(MessageTest, VariableText)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Message text="@msg"/>
@@ -107,15 +107,11 @@ R"RAW(
     <Local name="msg" type='{"type":"string"}' value='"Hello"'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(MessageTest, VariableTextWrongType)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Message text="@msg"/>
@@ -123,24 +119,17 @@ R"RAW(
     <Local name="msg" type='{"type":"int16"}' value='42'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(MessageTest, VariableTextNotPresent)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Message text="@msg"/>
   <Workspace>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 

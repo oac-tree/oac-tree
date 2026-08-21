@@ -25,11 +25,12 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class SucceedFailTest : public ::testing::Test
 {
@@ -55,14 +56,8 @@ TEST_F(SucceedFailTest, Succeed)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
-
 
 TEST_F(SucceedFailTest, Fail)
 {
@@ -74,12 +69,7 @@ TEST_F(SucceedFailTest, Fail)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(SucceedFailTest, FallbackSuccess)
@@ -93,12 +83,7 @@ TEST_F(SucceedFailTest, FallbackSuccess)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(SucceedFailTest, ParallelSuccess)
@@ -112,12 +97,7 @@ TEST_F(SucceedFailTest, ParallelSuccess)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(SucceedFailTest, ParallelFail)
@@ -131,10 +111,5 @@ TEST_F(SucceedFailTest, ParallelFail)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }

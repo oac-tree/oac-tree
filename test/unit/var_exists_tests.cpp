@@ -28,11 +28,12 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/log_severity.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class VarExistTest : public ::testing::Test
 {
@@ -62,10 +63,7 @@ TEST_F(VarExistTest, EmptyVarName)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
   ASSERT_EQ(ui.m_log_entries.size(), 1);
   EXPECT_EQ(ui.m_log_entries[0].first, log::SUP_SEQ_LOG_ERR);
 }
@@ -80,10 +78,7 @@ TEST_F(VarExistTest, SuccessNoField)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body, ui));
   EXPECT_EQ(ui.m_log_entries.size(), 0);
 }
 
@@ -97,10 +92,7 @@ TEST_F(VarExistTest, SuccessField)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body, ui));
   EXPECT_EQ(ui.m_log_entries.size(), 0);
 }
 
@@ -113,10 +105,7 @@ TEST_F(VarExistTest, FailureNoField)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
   EXPECT_NE(ui.m_log_entries.size(), 0);
 }
 
@@ -130,10 +119,7 @@ TEST_F(VarExistTest, FailureField)
 )"};
 
   sup::UnitTestHelper::TestLogUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
   EXPECT_NE(ui.m_log_entries.size(), 0);
 }
 

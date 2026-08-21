@@ -28,7 +28,6 @@
 
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <sup/dto/anytype.h>
 #include <sup/dto/anyvalue.h>
@@ -36,6 +35,8 @@
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class CopyTest : public ::testing::Test
 {
@@ -64,10 +65,7 @@ TEST_F(CopyTest, Success)
         <Local name="out_var"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(CopyTest, ArrayCopy)
@@ -91,10 +89,7 @@ TEST_F(CopyTest, ArrayCopy)
         <Local name="two" type='{"type":"uint16"}' value='2'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(CopyTest, MissingInputVariable)
@@ -105,10 +100,7 @@ TEST_F(CopyTest, MissingInputVariable)
         <Local name="out_var"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(CopyTest, MissingOutputVariable)
@@ -121,10 +113,7 @@ TEST_F(CopyTest, MissingOutputVariable)
                value='{"timestamp":1}'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(CopyTest, IncompatibleVariables)
@@ -139,8 +128,5 @@ TEST_F(CopyTest, IncompatibleVariables)
                type='{"type":"bool"}'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

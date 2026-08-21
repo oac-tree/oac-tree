@@ -26,13 +26,14 @@
 
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 #include <algorithm>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class FailTest : public ::testing::Test
 {
@@ -89,7 +90,6 @@ TEST_F(FailTest, Registration)
 
 TEST_F(FailTest, Success)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Inverter>
@@ -97,15 +97,11 @@ R"RAW(
   </Inverter>
   <Workspace/>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(FailTest, BlockingSuccess)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Inverter>
@@ -113,15 +109,11 @@ R"RAW(
   </Inverter>
   <Workspace/>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(FailTest, SuccessWithTimeout)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Inverter>
@@ -129,15 +121,11 @@ R"RAW(
   </Inverter>
   <Workspace/>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(FailTest, BlockingSuccessWithTimeout)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Inverter>
@@ -145,15 +133,11 @@ R"RAW(
   </Inverter>
   <Workspace/>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(FailTest, VariableTimeout)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Inverter>
@@ -163,15 +147,11 @@ R"RAW(
     <Local name="mytimeout" type='{"type":"float64"}' value='0.1'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(FailTest, BlockingVariableTimeout)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Inverter>
@@ -181,15 +161,11 @@ R"RAW(
     <Local name="mytimeout" type='{"type":"float64"}' value='0.1'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(FailTest, VariableTimeoutWrongType)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Fail timeout="@mytimeout"/>
@@ -197,23 +173,16 @@ R"RAW(
     <Local name="mytimeout" type='{"type":"string"}' value='"1.0"'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(FailTest, VariableTimeoutNotPresent)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Fail timeout="@mytimeout"/>
   <Workspace>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }

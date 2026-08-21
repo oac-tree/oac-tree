@@ -26,9 +26,10 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class AddElementTest : public ::testing::Test
 {
@@ -64,12 +65,7 @@ TEST_F(AddElementTest, AddedUint8Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedInt8Successfully)
@@ -91,12 +87,7 @@ TEST_F(AddElementTest, AddedInt8Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedUint16Successfully)
@@ -118,12 +109,7 @@ TEST_F(AddElementTest, AddedUint16Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedInt16Successfully)
@@ -145,12 +131,7 @@ TEST_F(AddElementTest, AddedInt16Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedUint32Successfully)
@@ -172,12 +153,7 @@ TEST_F(AddElementTest, AddedUint32Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedInt32Successfully)
@@ -199,12 +175,7 @@ TEST_F(AddElementTest, AddedInt32Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedUint64Successfully)
@@ -226,12 +197,7 @@ TEST_F(AddElementTest, AddedUint64Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedInt64Successfully)
@@ -253,12 +219,7 @@ TEST_F(AddElementTest, AddedInt64Successfully)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedFloat32Successfully)
@@ -280,12 +241,7 @@ TEST_F(AddElementTest, AddedFloat32Successfully)
                value='[28.24]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedFloat64Successfully)
@@ -307,12 +263,7 @@ TEST_F(AddElementTest, AddedFloat64Successfully)
                value='[28.24]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedChar8Successfully)
@@ -334,12 +285,7 @@ TEST_F(AddElementTest, AddedChar8Successfully)
                value='[28.24]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedBoolSuccessfully)
@@ -361,12 +307,7 @@ TEST_F(AddElementTest, AddedBoolSuccessfully)
                value='[false]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, AddedComplexStructureSuccessfully)
@@ -411,12 +352,7 @@ TEST_F(AddElementTest, AddedComplexStructureSuccessfully)
                value='[{"id":0,"map":[{"name":"IPs","id":0}],"comms":{"port":0,"ip":"1.0.0.1"}}]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, FailMismatchedType)
@@ -438,12 +374,7 @@ TEST_F(AddElementTest, FailMismatchedType)
                value='[28.24]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, FailMismatchedComplexStructureType)
@@ -487,12 +418,7 @@ TEST_F(AddElementTest, FailMismatchedComplexStructureType)
                value='[{"map":[{"name":"IPs","id":0}],"comms":{"port":0,"ip":"1.0.0.1"}}]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, FailTypeLockedDynamicTypeExplicitlyDefined)
@@ -514,12 +440,7 @@ TEST_F(AddElementTest, FailTypeLockedDynamicTypeExplicitlyDefined)
                value='[28.24]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(AddElementTest, FailTypeLockedDynamicTypeImplicitlyDefined)
@@ -540,12 +461,7 @@ TEST_F(AddElementTest, FailTypeLockedDynamicTypeImplicitlyDefined)
                value='[28.24]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 // Execution fails when the input variable is not present in the workspace.
@@ -563,12 +479,7 @@ TEST_F(AddElementTest, FailInputVariableNotFound)
                value='[0]'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 // Execution fails when the output variable is not present in the workspace.
@@ -585,12 +496,7 @@ TEST_F(AddElementTest, FailOutputVariableNotFound)
                value='28'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 // Execution fails when the output variable is not an array.
@@ -610,10 +516,5 @@ TEST_F(AddElementTest, FailOutputNotArray)
                value='0'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }

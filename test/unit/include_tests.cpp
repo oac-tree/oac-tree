@@ -31,6 +31,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 class IncludeTest : public ::testing::Test
 {
 };
@@ -185,12 +187,7 @@ TEST_F(IncludeTest, Procedure_undefined)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_THROW(sup::UnitTestHelper::TryAndExecute(proc, ui), InstructionSetupException);
+  EXPECT_THROW(TryAndExecute(body), InstructionSetupException);
 }
 
 TEST_F(IncludeTest, Procedure_extern)
@@ -216,11 +213,7 @@ TEST_F(IncludeTest, Procedure_extern)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(procedure_body));
-  ASSERT_TRUE(proc.get() != nullptr);
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  ASSERT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(IncludeTest, Procedure_nested)
@@ -262,12 +255,5 @@ TEST_F(IncludeTest, Procedure_nested)
                  file="target/include_tests/compound_waits.xml" par1="0.01" />
     </Sequence>
 )"};
-
-  auto proc_str = sup::UnitTestHelper::CreateProcedureString(main_body);
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(proc_str);
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  ASSERT_TRUE(TryAndExecute(main_body));
 }

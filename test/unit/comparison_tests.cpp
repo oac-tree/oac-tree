@@ -25,11 +25,12 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class GreaterThanTest : public ::testing::Test
 {
@@ -68,12 +69,7 @@ TEST_F(GreaterThanTest, Success)
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
 }
 
 TEST_F(GreaterThanTest, MixedSignedness)
@@ -87,12 +83,7 @@ TEST_F(GreaterThanTest, MixedSignedness)
           <Local name="b" type='{"type":"int16"}' value='-1' />
       </Workspace>
       )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
   }
   {
     // int32 and uint16
@@ -103,12 +94,7 @@ TEST_F(GreaterThanTest, MixedSignedness)
           <Local name="b" type='{"type":"uint16"}' value='300' />
       </Workspace>
       )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
   }
 }
 
@@ -122,12 +108,7 @@ TEST_F(GreaterThanTest, Failure)
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
 )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
   }
   {
     const std::string body{R"(
@@ -137,12 +118,7 @@ TEST_F(GreaterThanTest, Failure)
         <Local name="b" type='{"type":"uint64"}' value='4' />
     </Workspace>
 )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
   }
 }
 
@@ -155,12 +131,7 @@ TEST_F(GreaterThanOrEqualTest, EqualSuccess)
         <Local name="b" type='{"type":"uint64"}' value='4' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
 }
 
 TEST_F(LessThanTest, Setup)
@@ -184,12 +155,7 @@ TEST_F(LessThanTest, Success)
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
 }
 
 TEST_F(LessThanTest, MixedSignedness)
@@ -203,12 +169,7 @@ TEST_F(LessThanTest, MixedSignedness)
           <Local name="b" type='{"type":"int16"}' value='2000' />
       </Workspace>
       )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
   }
   {
     // int32 and uint16
@@ -219,12 +180,7 @@ TEST_F(LessThanTest, MixedSignedness)
           <Local name="b" type='{"type":"uint16"}' value='300' />
       </Workspace>
       )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
   }
 }
 
@@ -238,12 +194,7 @@ TEST_F(LessThanTest, Failure)
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
 )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
   }
   {
     const std::string body{R"(
@@ -253,12 +204,7 @@ TEST_F(LessThanTest, Failure)
         <Local name="b" type='{"type":"uint64"}' value='24' />
     </Workspace>
 )"};
-
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
   }
 }
 
@@ -271,94 +217,77 @@ TEST_F(LessThanOrEqualTest, EqualSuccess)
         <Local name="b" type='{"type":"uint64"}' value='24' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::SUCCESS));
 }
 
 class ComparisonFailureTest : public ::testing::Test
 {
-protected:
-  // Runs a comparison instruction and expects it to fail.
-  static bool ExecuteAndExpectFailure(const std::string& body)
-  {
-    sup::UnitTestHelper::EmptyUserInterface ui;
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-    if (proc.get() == nullptr)
-    {
-      return false;
-    }
-    return sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE);
-  }
 };
 
 // Comparison fails when the left variable is missing.
 TEST_F(ComparisonFailureTest, GreaterThanMissingVariable)
 {
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+  EXPECT_TRUE(TryAndExecute(R"(
     <GreaterThan leftVar="missing" rightVar="b"/>
     <Workspace>
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+)", ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(R"(
     <GreaterThan leftVar="a" rightVar="missing"/>
     <Workspace>
         <Local name="a" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
+)", ExecutionStatus::FAILURE));
 }
 
 // Comparison fails when the left variable is missing.
 TEST_F(ComparisonFailureTest, GreaterThanOrEqualMissingVariable)
 {
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+  EXPECT_TRUE(TryAndExecute(R"(
     <GreaterThanOrEqual leftVar="missing" rightVar="b"/>
     <Workspace>
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+)", ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(R"(
     <GreaterThanOrEqual leftVar="a" rightVar="missing"/>
     <Workspace>
         <Local name="a" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
+)", ExecutionStatus::FAILURE));
 }
 
 // Comparison fails when the left variable is missing.
 TEST_F(ComparisonFailureTest, LessThanMissingVariable)
 {
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+  EXPECT_TRUE(TryAndExecute(R"(
     <LessThan leftVar="missing" rightVar="b"/>
     <Workspace>
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+)", ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(R"(
     <LessThan leftVar="a" rightVar="missing"/>
     <Workspace>
         <Local name="a" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
+)", ExecutionStatus::FAILURE));
 }
 
 // Comparison fails when the left variable is missing.
 TEST_F(ComparisonFailureTest, LessThanOrEqualMissingVariable)
 {
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+  EXPECT_TRUE(TryAndExecute(R"(
     <LessThanOrEqual leftVar="missing" rightVar="b"/>
     <Workspace>
         <Local name="b" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
-  EXPECT_TRUE(ExecuteAndExpectFailure(R"(
+)", ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(R"(
     <LessThanOrEqual leftVar="a" rightVar="missing"/>
     <Workspace>
         <Local name="a" type='{"type":"uint64"}' value='10' />
     </Workspace>
-)"));
+)", ExecutionStatus::FAILURE));
 }

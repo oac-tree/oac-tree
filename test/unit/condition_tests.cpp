@@ -38,6 +38,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 static const sup::dto::char8 *conditionTable[][14] = {
     {"c", "{\"type\":\"uint8\"}", "0", "c", "false", NULL},
     {"c", "{\"type\":\"uint8\"}", "255", "c", "true", NULL},
@@ -150,10 +152,7 @@ TEST_F(ConditionTest, NonScalarVariable_success)
                value='{"timestamp":1}'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(ConditionTest, NonScalarVariable_failure)
@@ -168,10 +167,7 @@ TEST_F(ConditionTest, NonScalarVariable_failure)
                value='{"timestamp":1}'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(ConditionTest, NoSuchVariable_name)
@@ -183,10 +179,7 @@ TEST_F(ConditionTest, NoSuchVariable_name)
     <Workspace>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(ConditionTest, NoSuchVariable_attr)
@@ -201,8 +194,5 @@ TEST_F(ConditionTest, NoSuchVariable_attr)
                value='{"timestamp":1}'/>
     </Workspace>"
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

@@ -191,12 +191,9 @@ TEST_F(UserConfirmationTest, VariableAttributes)
   </Workspace>
 )"};
 
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
   // zero indicates success branch
   ui.SetChoice(0);
-  EXPECT_TRUE(TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body, ui));
 }
 
 TEST_F(UserConfirmationTest, VariableAttributesWrongType)
@@ -211,12 +208,9 @@ TEST_F(UserConfirmationTest, VariableAttributesWrongType)
   </Workspace>
 )"};
 
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
   // zero indicates success branch
   ui.SetChoice(0);
-  EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 TEST_F(UserConfirmationTest, VariableAttributesNotPresent)
@@ -230,12 +224,9 @@ TEST_F(UserConfirmationTest, VariableAttributesNotPresent)
   </Workspace>
 )"};
 
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
   // zero indicates success branch
   ui.SetChoice(0);
-  EXPECT_TRUE(TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 class UserConfirmationFailureTest : public ::testing::Test
@@ -250,11 +241,6 @@ TEST_F(UserConfirmationFailureTest, InvalidFuture)
   <Workspace>
   </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  ASSERT_TRUE(proc.get() != nullptr);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 

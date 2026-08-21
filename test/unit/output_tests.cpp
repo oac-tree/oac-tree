@@ -24,12 +24,13 @@
 
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 #include <sup/oac-tree/user_interface.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 //! Testing Output instruction.
 class OutputTest : public ::testing::Test
@@ -75,16 +76,11 @@ TEST_F(OutputTest, PutInteger)
   </Workspace>
 )RAW"};
 
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-
   const unsigned expected{22};
   TestInterface ui{expected};
   // initial state
   EXPECT_EQ(ui.m_value.As<unsigned>(), expected);
-
-  auto proc = ParseProcedureString(procedure_string);
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ui, ExecutionStatus::SUCCESS));
 
   // checking that Output instruction has propagated the value to the interface
   EXPECT_EQ(ui.m_value.As<unsigned>(), 42);
@@ -103,16 +99,11 @@ TEST_F(OutputTest, VariableDescription)
   </Workspace>
 )RAW"};
 
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-
   const unsigned expected{22};
   TestInterface ui{expected};
   // initial state
   EXPECT_EQ(ui.m_value.As<unsigned>(), expected);
-
-  auto proc = ParseProcedureString(procedure_string);
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::SUCCESS));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ui, ExecutionStatus::SUCCESS));
 
   // checking that Output instruction has propagated the value to the interface
   EXPECT_EQ(ui.m_value.As<unsigned>(), 42);
@@ -120,7 +111,6 @@ TEST_F(OutputTest, VariableDescription)
 
 TEST_F(OutputTest, VariableDescriptionWrongType)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   static const std::string procedure_body{
       R"RAW(
   <Sequence>
@@ -131,15 +121,11 @@ TEST_F(OutputTest, VariableDescriptionWrongType)
     <Local name="var1" type='{"type":"uint32"}' value='42' />
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(OutputTest, VariableDescriptionNotPresent)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   static const std::string procedure_body{
       R"RAW(
   <Sequence>
@@ -149,16 +135,12 @@ TEST_F(OutputTest, VariableDescriptionNotPresent)
     <Local name="var1" type='{"type":"uint32"}' value='42' />
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 // Output fails when the source variable is not present in the workspace.
 TEST_F(OutputTest, FromVariableNotPresent)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   static const std::string procedure_body{
       R"RAW(
   <Sequence>
@@ -167,8 +149,5 @@ TEST_F(OutputTest, FromVariableNotPresent)
   <Workspace>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }

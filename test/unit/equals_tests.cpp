@@ -25,11 +25,12 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class EqualsTest : public ::testing::Test
 {
@@ -56,12 +57,7 @@ TEST_F(EqualsTest, Equals_success)
         <Local name="b" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(EqualsTest, Equals_failure)
@@ -74,14 +70,8 @@ TEST_F(EqualsTest, Equals_failure)
     </Workspace>
 )"};
 
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
   // Should have expect failure in Setup but the exception does not cause SetupImpl to fail ..
-  EXPECT_TRUE(
-      sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 class EqualsFailureTest : public ::testing::Test
@@ -91,7 +81,6 @@ class EqualsFailureTest : public ::testing::Test
 // Equals fails when the left or right variable is missing.
 TEST_F(EqualsFailureTest, MissingVariable)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   {
     const std::string body{R"(
     <Equals leftVar="missing" rightVar="b"/>
@@ -99,9 +88,7 @@ TEST_F(EqualsFailureTest, MissingVariable)
         <Local name="b" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
   }
   {
     const std::string body{R"(
@@ -110,8 +97,6 @@ TEST_F(EqualsFailureTest, MissingVariable)
         <Local name="a" type='{"type":"uint8"}' value='1' />
     </Workspace>
 )"};
-    auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-    ASSERT_TRUE(proc.get() != nullptr);
-    EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+    EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
   }
 }

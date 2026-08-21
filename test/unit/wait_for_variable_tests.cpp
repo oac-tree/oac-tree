@@ -26,9 +26,10 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/execution_status.h>
 #include <sup/oac-tree/instruction_registry.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 class WaitForVariableTest : public ::testing::Test
 {
@@ -56,12 +57,7 @@ TEST_F(WaitForVariableTest, WaitForVariableEmptyValueFailure)
         <Local name="a"/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, WaitForVariableSuccess)
@@ -75,12 +71,7 @@ TEST_F(WaitForVariableTest, WaitForVariableSuccess)
         <Local name="a" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, BlockingWaitForVariableSuccess)
@@ -94,12 +85,7 @@ TEST_F(WaitForVariableTest, BlockingWaitForVariableSuccess)
         <Local name="a" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, WaitForVariableEqualSuccess)
@@ -114,12 +100,7 @@ TEST_F(WaitForVariableTest, WaitForVariableEqualSuccess)
         <Local name="b" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, BlockingWaitForVariableEqualSuccess)
@@ -134,12 +115,7 @@ TEST_F(WaitForVariableTest, BlockingWaitForVariableEqualSuccess)
         <Local name="b" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, WaitForVariableParallelSuccess)
@@ -155,12 +131,7 @@ TEST_F(WaitForVariableTest, WaitForVariableParallelSuccess)
         <Local name="b" type='{"type":"uint8"}' value='4' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, BlockingWaitForVariableParallelSuccess)
@@ -176,12 +147,7 @@ TEST_F(WaitForVariableTest, BlockingWaitForVariableParallelSuccess)
         <Local name="b" type='{"type":"uint8"}' value='4' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, WaitForVariableParallelFailure)
@@ -197,14 +163,8 @@ TEST_F(WaitForVariableTest, WaitForVariableParallelFailure)
         <Local name="b" type='{"type":"uint8"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
-
 
 TEST_F(WaitForVariableTest, BlockingWaitForVariableParallelFailure)
 {
@@ -219,14 +179,8 @@ TEST_F(WaitForVariableTest, BlockingWaitForVariableParallelFailure)
         <Local name="b" type='{"type":"uint8"}' value='2' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body));
 }
-
 
 TEST_F(WaitForVariableTest, WaitForVariableParallelMultipleSuccess)
 {
@@ -246,12 +200,7 @@ TEST_F(WaitForVariableTest, WaitForVariableParallelMultipleSuccess)
         <Local name="b" type='{"type":"uint8"}' value='13' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, VariableTimeout)
@@ -266,12 +215,7 @@ TEST_F(WaitForVariableTest, VariableTimeout)
         <Local name="a" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(WaitForVariableTest, VariableTimeoutWrongType)
@@ -286,12 +230,7 @@ TEST_F(WaitForVariableTest, VariableTimeoutWrongType)
         <Local name="a" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(WaitForVariableTest, VariableTimeoutNotPresent)
@@ -305,11 +244,6 @@ TEST_F(WaitForVariableTest, VariableTimeoutNotPresent)
         <Local name="a" type='{"type":"uint8"}' value='3' />
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  ASSERT_TRUE(proc.get() != nullptr);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 

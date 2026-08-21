@@ -31,6 +31,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 class InputTest : public ::testing::Test
 {
 protected:
@@ -86,10 +88,9 @@ TEST_F(InputTest, GetUserValueFailure)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
 
   ui.SetStatus(false);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 TEST_F(InputTest, VariableUninitialised)
@@ -104,12 +105,11 @@ TEST_F(InputTest, VariableUninitialised)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
 
   sup::dto::AnyValue value(1234u);
   ui.SetStatus(true);
   ui.SetValue(value);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 TEST_F(InputTest, VariableUndefined)
@@ -123,13 +123,11 @@ TEST_F(InputTest, VariableUndefined)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
 
   sup::dto::AnyValue value(1234u);
   ui.SetStatus(true);
   ui.SetValue(value);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 TEST_F(InputTest, VariableDescription)
@@ -145,13 +143,11 @@ TEST_F(InputTest, VariableDescription)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
 
   sup::dto::AnyValue value(1234u);
   ui.SetStatus(true);
   ui.SetValue(value);
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(body, ui));
 }
 
 // Input fails when the description references a missing variable.
@@ -167,9 +163,7 @@ TEST_F(InputTest, DescriptionVariableNotPresent)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ui, ExecutionStatus::FAILURE));
 }
 
 // Input fails when the interface cannot provide a valid input future.
@@ -183,9 +177,5 @@ TEST_F(InputTest, InvalidFutureFails)
         <Local name="uint32" type='{"type":"uint32"}'/>
     </Workspace>
 )"};
-
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }

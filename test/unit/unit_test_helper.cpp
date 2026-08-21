@@ -22,10 +22,12 @@
 
 #include "unit_test_helper.h"
 
+#include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/generic_utils.h>
 #include <sup/oac-tree/instruction.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/procedure.h>
+#include <sup/oac-tree/sequence_parser.h>
 #include <sup/oac-tree/user_interface.h>
 
 #include <sup/dto/anyvalue_helper.h>
@@ -243,6 +245,22 @@ std::string GetFullTestFilePath(const std::string &filename)
     resources_path.push_back('/');
   }
   return resources_path + filename;
+}
+
+bool TryAndExecute(const std::string &body, UserInterface &ui, const ExecutionStatus &expect)
+{
+  auto proc = ParseProcedureString(CreateProcedureString(body));
+  if (!proc)
+  {
+    throw RuntimeException("TryAndExecute(): could not parse the given procedure body");
+  }
+  return TryAndExecute(proc, ui, expect);
+}
+
+bool TryAndExecute(const std::string &body, const ExecutionStatus &expect)
+{
+  EmptyUserInterface ui;
+  return TryAndExecute(body, ui, expect);
 }
 
 std::string CreateProcedureString(const std::string &body)

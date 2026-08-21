@@ -37,6 +37,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 static const sup::dto::char8 *testTable[][2] = {{"{\"type\":\"uint8\"}", "0"},
                                                   {"{\"type\":\"uint8\"}", "1"},
                                                   {"{\"type\":\"uint8\"}", "2"},
@@ -140,8 +142,9 @@ TEST_F(ChoiceTest, ArraySuccess)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+  // The parsed procedure needs to outlive the count check: destroying the CounterInstruction
+  // resets the counter.
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
   EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 3);
 }
@@ -163,11 +166,11 @@ TEST_F(ChoiceTest, ArrayFailure)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
+  // The parsed procedure needs to outlive the count check: destroying the CounterInstruction
+  // resets the counter.
+  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
   // Instruction called and return failure
-  EXPECT_TRUE(
-      sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
   EXPECT_EQ(sup::UnitTestHelper::CounterInstruction::GetCount(), 3);
 }
 
@@ -182,10 +185,8 @@ TEST_F(ChoiceTest, NoSuchVariable)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
   // Expect failure during execution
-  EXPECT_FALSE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_FALSE(TryAndExecute(body, ui));
 }
 
 TEST_F(ChoiceTest, NoAttribute)
@@ -199,8 +200,6 @@ TEST_F(ChoiceTest, NoAttribute)
 )"};
 
   sup::UnitTestHelper::MockUI ui;
-  auto proc =
-      ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
   // Expect failure in Setup
-  EXPECT_THROW(sup::UnitTestHelper::TryAndExecute(proc, ui), InstructionSetupException);
+  EXPECT_THROW(TryAndExecute(body, ui), InstructionSetupException);
 }

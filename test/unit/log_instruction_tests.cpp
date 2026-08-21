@@ -39,6 +39,8 @@
 
 using namespace sup::oac_tree;
 
+using sup::UnitTestHelper::TryAndExecute;
+
 static const std::string BOOLEANTYPE = R"RAW({"type":"bool"})RAW";
 
 static const std::string LOGVARIABLEPROCEDURE = R"RAW(<?xml version="1.0" encoding="UTF-8"?>
@@ -241,7 +243,6 @@ TEST_F(LogInstructionTest, ParsedProcedure)
 
 TEST_F(LogInstructionTest, VariableAttributes)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Log message="@msg" severity="@sev"/>
@@ -250,15 +251,11 @@ R"RAW(
     <Local name="sev" type='{"type":"string"}' value='"critical"'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  EXPECT_TRUE(TryAndExecute(procedure_body));
 }
 
 TEST_F(LogInstructionTest, VariableAttributesWrongType)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Log message="@msg" severity="@sev"/>
@@ -267,15 +264,11 @@ R"RAW(
     <Local name="sev" type='{"type":"float32"}' value='3.14'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(LogInstructionTest, VariableAttributesNotPresent)
 {
-  sup::UnitTestHelper::EmptyUserInterface ui;
   const std::string procedure_body{
 R"RAW(
   <Log message="@msg" severity="@sev"/>
@@ -283,10 +276,7 @@ R"RAW(
     <Local name="msg" type='{"type":"string"}' value='"Hello"'/>
   </Workspace>
 )RAW"};
-
-  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(procedure_body);
-  auto proc = ParseProcedureString(procedure_string);
-  EXPECT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  EXPECT_TRUE(TryAndExecute(procedure_body, ExecutionStatus::FAILURE));
 }
 
 std::size_t LogInstructionTest::NumberOfLogEntries() const

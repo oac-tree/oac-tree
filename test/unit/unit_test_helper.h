@@ -210,6 +210,37 @@ static inline bool TryAndExecute(std::unique_ptr<sup::oac_tree::Procedure>& proc
 }
 
 /**
+ * @brief Parses a procedure body and executes the resulting procedure with the given user
+ * interface.
+ *
+ * @param body Body of an oac-tree procedure, i.e. the XML between header and footer.
+ * @param ui User interface to use during execution.
+ * @param expect Execution status that is expected at the end of the execution.
+ *
+ * @return true when the execution ended with the expected status.
+ *
+ * @throw RuntimeException when the procedure body could not be parsed.
+ */
+bool TryAndExecute(
+    const std::string& body, sup::oac_tree::UserInterface& ui,
+    const sup::oac_tree::ExecutionStatus& expect = sup::oac_tree::ExecutionStatus::SUCCESS);
+
+/**
+ * @brief Parses a procedure body and executes the resulting procedure with an empty user
+ * interface.
+ *
+ * @param body Body of an oac-tree procedure, i.e. the XML between header and footer.
+ * @param expect Execution status that is expected at the end of the execution.
+ *
+ * @return true when the execution ended with the expected status.
+ *
+ * @throw RuntimeException when the procedure body could not be parsed.
+ */
+bool TryAndExecute(
+    const std::string& body,
+    const sup::oac_tree::ExecutionStatus& expect = sup::oac_tree::ExecutionStatus::SUCCESS);
+
+/**
  * Creates a string representing a valid XML of oac-tree procedure by enclosing user provided body
  * between appropriate header and footer.
  */

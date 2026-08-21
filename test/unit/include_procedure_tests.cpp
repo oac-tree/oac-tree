@@ -25,13 +25,14 @@
 #include <sup/oac-tree/exceptions.h>
 #include <sup/oac-tree/instruction_registry.h>
 #include <sup/oac-tree/generic_utils.h>
-#include <sup/oac-tree/sequence_parser.h>
 
 #include <sup/xml/exceptions.h>
 
 #include <gtest/gtest.h>
 
 using namespace sup::oac_tree;
+
+using sup::UnitTestHelper::TryAndExecute;
 
 const std::string kTestProcedureFileName_1 = "test_procedure_1.xml";
 
@@ -126,10 +127,7 @@ TEST_F(IncludeProcedureTest, RootPath)
     <IncludeProcedure file="test_procedure_1.xml"/>
     <Workspace/>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  ASSERT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(IncludeProcedureTest, TopInstruction)
@@ -138,10 +136,7 @@ TEST_F(IncludeProcedureTest, TopInstruction)
     <IncludeProcedure file="test_procedure_1.xml" path="AlwaysFails"/>
     <Workspace/>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  ASSERT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(IncludeProcedureTest, NestedInstruction)
@@ -150,10 +145,7 @@ TEST_F(IncludeProcedureTest, NestedInstruction)
     <IncludeProcedure file="test_procedure_1.xml" path="CopyAndCheck.Check"/>
     <Workspace/>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui, ExecutionStatus::FAILURE));
+  ASSERT_TRUE(TryAndExecute(body, ExecutionStatus::FAILURE));
 }
 
 TEST_F(IncludeProcedureTest, TwoLevelInclude)
@@ -162,10 +154,7 @@ TEST_F(IncludeProcedureTest, TwoLevelInclude)
     <IncludeProcedure file="test_procedure_2.xml" path="IncludeRoot"/>
     <Workspace/>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  ASSERT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(IncludeProcedureTest, PlaceholderAttributes)
@@ -174,10 +163,7 @@ TEST_F(IncludeProcedureTest, PlaceholderAttributes)
     <IncludeProcedure file="test_procedure_2.xml" path="IncludeWait" timeout="0" />
     <Workspace/>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  ASSERT_TRUE(TryAndExecute(body));
 }
 
 TEST_F(IncludeProcedureTest, TypeRegistrationInIncluded)
@@ -186,10 +172,7 @@ TEST_F(IncludeProcedureTest, TypeRegistrationInIncluded)
     <IncludeProcedure file="test_procedure_3.xml"/>
     <Workspace/>
 )"};
-
-  auto proc = ParseProcedureString(sup::UnitTestHelper::CreateProcedureString(body));
-  sup::UnitTestHelper::EmptyUserInterface ui;
-  ASSERT_TRUE(sup::UnitTestHelper::TryAndExecute(proc, ui));
+  ASSERT_TRUE(TryAndExecute(body));
 }
 
 IncludeProcedureTest::IncludeProcedureTest()

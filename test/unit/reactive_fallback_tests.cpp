@@ -128,7 +128,9 @@ TEST_F(ReactiveFallbackTest, RequireNextInstruction)
   auto reactive_fb = GlobalInstructionRegistry().Create("ReactiveFallback");
   auto child2 = GlobalInstructionRegistry().Create("Fail");
   EXPECT_TRUE(AppendChildInstruction(*reactive_fb, std::move(child2)));
-  auto child = GlobalInstructionRegistry().Create("Succeed");
+  // Wait instead of Succeed: succeeding immediately would prevent reaching the paused state
+  auto child = GlobalInstructionRegistry().Create("Wait");
+  EXPECT_TRUE(child->AddAttribute("timeout", "0.05"));
   EXPECT_TRUE(AppendChildInstruction(*reactive_fb, std::move(child)));
 
   Procedure proc;
@@ -143,7 +145,7 @@ TEST_F(ReactiveFallbackTest, RequireNextInstruction)
   runner.Start();
   runner.Pause();
   EXPECT_TRUE(WaitForState(JobState::kPaused, monitor));
-  runner.Step();
+  runner.Start();
   EXPECT_TRUE(WaitForState(JobState::kSucceeded, monitor, 2));
 }
 
@@ -152,7 +154,9 @@ TEST_F(ReactiveFallbackTest, TestAppMonitor)
   auto reactive_fb = GlobalInstructionRegistry().Create("ReactiveFallback");
   auto child2 = GlobalInstructionRegistry().Create("Fail");
   EXPECT_TRUE(AppendChildInstruction(*reactive_fb, std::move(child2)));
-  auto child = GlobalInstructionRegistry().Create("Succeed");
+  // Wait instead of Succeed: succeeding immediately would prevent reaching the paused state
+  auto child = GlobalInstructionRegistry().Create("Wait");
+  EXPECT_TRUE(child->AddAttribute("timeout", "0.05"));
   EXPECT_TRUE(AppendChildInstruction(*reactive_fb, std::move(child)));
 
   Procedure proc;
@@ -171,6 +175,6 @@ TEST_F(ReactiveFallbackTest, TestAppMonitor)
   runner.Pause();
   EXPECT_TRUE(WaitForState(JobState::kPaused, monitor));
   EXPECT_EQ(monitor.GetCurrentState(), JobState::kPaused);
-  runner.Step();
+  runner.Start();
   EXPECT_TRUE(monitor.WaitForFinished() == JobState::kSucceeded);
 }

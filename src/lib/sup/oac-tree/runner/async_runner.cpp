@@ -291,6 +291,12 @@ void AsyncRunner::RunProcedure()
   };
   m_runner.SetTickCallback(tick_callback);
   m_runner.ExecuteProcedure();
+  // A procedure without instructions finishes without any tick, so no tick callback has switched
+  // the state yet:
+  if (m_proc.RootInstruction() == nullptr)
+  {
+    (void)SwitchStateOnFinished();
+  }
   // If a breakpoint was hit, set state to paused before handling other commands in the queue:
   if (m_runner.BreakpointHit())
   {

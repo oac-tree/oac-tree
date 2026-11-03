@@ -130,6 +130,18 @@ TEST_F(LocalJobTest, WorkspaceOnlyProcedure)
   EXPECT_TRUE(m_test_job_info_io.WaitForJobState(initial_job_state, 0.0));
 }
 
+TEST_F(LocalJobTest, WorkspaceOnlyProcedureStart)
+{
+  EXPECT_CALL(m_test_job_info_io, InitNumberOfInstructions(0)).Times(Exactly(1));
+  EXPECT_CALL(m_test_job_info_io, VariableUpdated(_, _, true)).Times(Exactly(1));
+
+  auto proc = std::make_unique<Procedure>();
+  EXPECT_TRUE(proc->AddVariable("var", GlobalVariableRegistry().Create("Local")));
+  LocalJob job{std::move(proc), m_test_job_info_io};
+  job.Start();
+  EXPECT_TRUE(m_test_job_info_io.WaitForJobState(JobState::kSucceeded, 1.0));
+}
+
 TEST_F(LocalJobTest, Start)
 {
   EXPECT_CALL(m_test_job_info_io, InitNumberOfInstructions(3)).Times(Exactly(1));

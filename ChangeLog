@@ -1,3 +1,7 @@
+Changes for 4.8.0:
+
+- Support procedures without instructions (workspace only)
+
 Changes for 4.7.0:
 
 - Build coverage with -O0 by selecting Debug over RelWithDebInfo

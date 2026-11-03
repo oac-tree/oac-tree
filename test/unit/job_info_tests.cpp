@@ -138,12 +138,44 @@ TEST_F(JobInfoTest, CreateJobInfo)
     EXPECT_EQ(moved, job_info);
   }
   {
-    // Without root instruction
+    // Without instructions: JobInfo without instruction tree
     Procedure proc{};
-    sup::UnitTestHelper::CounterInstruction fake_root{};
-    InstructionMap instr_map{std::addressof(fake_root)};
-    EXPECT_THROW(utils::CreateJobInfo(proc, instr_map), InvalidOperationException);
+    InstructionMap instr_map{nullptr};
+    auto job_info = utils::CreateJobInfo(proc, instr_map);
+    EXPECT_EQ(job_info.GetRootInstructionInfo(), nullptr);
+    EXPECT_EQ(job_info.GetNumberOfInstructions(), 0);
+
+    // Copy and move preserve the absence of an instruction tree
+    JobInfo copy{job_info};
+    EXPECT_EQ(copy.GetRootInstructionInfo(), nullptr);
+    EXPECT_EQ(copy, job_info);
+    JobInfo moved{std::move(copy)};
+    EXPECT_EQ(moved, job_info);
   }
+}
+
+TEST_F(JobInfoTest, EmptyJobInfoComparison)
+{
+  const auto procedure_string = sup::UnitTestHelper::CreateProcedureString(kWorkspaceSequenceBody);
+  auto proc = ParseProcedureString(procedure_string);
+  ASSERT_NE(proc.get(), nullptr);
+  InstructionMap instr_map{proc->RootInstruction()};
+  auto job_info = utils::CreateJobInfo(*proc, instr_map);
+  const JobInfo no_tree{job_info.GetProcedureName(), job_info.GetWorkspaceInfo(), nullptr};
+  EXPECT_NE(no_tree, job_info);
+  EXPECT_NE(job_info, no_tree);
+}
+
+TEST_F(JobInfoTest, EmptyJobInfoToFromAnyValue)
+{
+  Procedure proc{};
+  InstructionMap instr_map{nullptr};
+  auto job_info = utils::CreateJobInfo(proc, instr_map);
+  auto job_av = utils::ToAnyValue(job_info);
+  EXPECT_TRUE(utils::ValidateJobInfoAnyValue(job_av));
+  auto job_info_read_back = utils::ToJobInfo(job_av);
+  EXPECT_EQ(job_info_read_back.GetRootInstructionInfo(), nullptr);
+  EXPECT_EQ(job_info_read_back, job_info);
 }
 
 TEST_F(JobInfoTest, JobInfoToFromAnyValue)

@@ -34,17 +34,27 @@ JobInfo::JobInfo(const std::string& full_name, const WorkspaceInfo& ws_info,
   : m_full_name{full_name}
   , m_ws{ws_info}
   , m_root{std::move(root_info)}
-  , m_ordered_instr{utils::CreateOrderedInstructionInfo(*m_root)}
-{}
+  , m_ordered_instr{}
+{
+  if (m_root)
+  {
+    m_ordered_instr = utils::CreateOrderedInstructionInfo(*m_root);
+  }
+}
 
 JobInfo::~JobInfo() = default;
 
 JobInfo::JobInfo(const JobInfo& other)
   : m_full_name{other.m_full_name}
   , m_ws{other.m_ws}
-  , m_root{new InstructionInfo{*other.m_root}}
-  , m_ordered_instr{utils::CreateOrderedInstructionInfo(*m_root)}
-{}
+  , m_root{other.m_root ? std::make_unique<InstructionInfo>(*other.m_root) : nullptr}
+  , m_ordered_instr{}
+{
+  if (m_root)
+  {
+    m_ordered_instr = utils::CreateOrderedInstructionInfo(*m_root);
+  }
+}
 
 JobInfo::JobInfo(JobInfo&&) noexcept = default;
 
@@ -83,9 +93,15 @@ const InstructionInfo* JobInfo::GetRootInstructionInfo() const
 
 bool operator==(const JobInfo& left, const JobInfo& right)
 {
+  const auto* left_root = left.GetRootInstructionInfo();
+  const auto* right_root = right.GetRootInstructionInfo();
+  if ((left_root == nullptr) != (right_root == nullptr))
+  {
+    return false;
+  }
   return ( (left.GetProcedureName() == right.GetProcedureName())
         && (left.GetWorkspaceInfo() == right.GetWorkspaceInfo())
-        && (*left.GetRootInstructionInfo() == *right.GetRootInstructionInfo()));
+        && ((left_root == nullptr) || (*left_root == *right_root)));
 }
 
 bool operator!=(const JobInfo& left, const JobInfo& right)

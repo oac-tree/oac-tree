@@ -44,12 +44,11 @@ JobInfo CreateJobInfo(const Procedure& proc, const InstructionMap& instr_map)
   auto fullname = GetProcedureName(proc);
   auto ws_info = CreateWorkspaceInfo(proc.GetWorkspace());
   auto root = proc.RootInstruction();
-  if (root == nullptr)
+  std::unique_ptr<InstructionInfo> instr_tree_info;
+  if (root != nullptr)
   {
-    const std::string error = "CreateJobInfo(): procedure does not contain a root instruction";
-    throw InvalidOperationException(error);
+    instr_tree_info = CreateInstructionInfoTree(*root, instr_map);
   }
-  auto instr_tree_info = CreateInstructionInfoTree(*root, instr_map);
   return JobInfo{ fullname, ws_info, std::move(instr_tree_info) };
 }
 
@@ -62,7 +61,12 @@ JobInfo ToJobInfo(const sup::dto::AnyValue& job_info_anyvalue)
   }
   auto full_name = job_info_anyvalue[kFullNameFieldName].As<std::string>();
   auto ws_info = ToWorkspaceInfo(job_info_anyvalue[kWorkspaceInfoFieldName]);
-  auto instr_info_tree = ToInstructionInfoTree(job_info_anyvalue[kInstructionTreeInfoFieldName]);
+  std::unique_ptr<InstructionInfo> instr_info_tree;
+  const auto& instr_tree_av = job_info_anyvalue[kInstructionTreeInfoFieldName];
+  if (!sup::dto::IsEmptyValue(instr_tree_av))
+  {
+    instr_info_tree = ToInstructionInfoTree(instr_tree_av);
+  }
   return JobInfo{ full_name, ws_info, std::move(instr_info_tree) };
 }
 
@@ -71,7 +75,11 @@ sup::dto::AnyValue ToAnyValue(const JobInfo& job_info)
   auto result = kJobInfoAnyValue;
   result[kFullNameFieldName] = job_info.GetProcedureName();
   result[kWorkspaceInfoFieldName] = ToAnyValue(job_info.GetWorkspaceInfo());
-  result[kInstructionTreeInfoFieldName] = ToAnyValueTree(*job_info.GetRootInstructionInfo());
+  const auto* root_info = job_info.GetRootInstructionInfo();
+  if (root_info != nullptr)
+  {
+    result[kInstructionTreeInfoFieldName] = ToAnyValueTree(*root_info);
+  }
   return result;
 }
 

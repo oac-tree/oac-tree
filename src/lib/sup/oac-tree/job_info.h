@@ -40,6 +40,14 @@ namespace oac_tree
 class JobInfo
 {
 public:
+  /**
+   * @brief Constructor.
+   *
+   * @param full_name Full name of the procedure.
+   * @param ws_info Workspace information.
+   * @param root_info Root of the instruction tree. A null pointer represents a procedure without
+   * instructions (workspace only).
+   */
   JobInfo(const std::string& full_name, const WorkspaceInfo& ws_info,
           std::unique_ptr<InstructionInfo> root_info);
   ~JobInfo();
@@ -54,6 +62,11 @@ public:
   sup::dto::uint32 GetNumberOfVariables() const;
   sup::dto::uint32 GetNumberOfInstructions() const;
   const WorkspaceInfo& GetWorkspaceInfo() const;
+  /**
+   * @brief Get the root of the instruction tree.
+   *
+   * @return Root instruction info or nullptr when the procedure has no instructions.
+   */
   const InstructionInfo* GetRootInstructionInfo() const;
 
 private:

@@ -27,7 +27,9 @@
 #include <sup/oac-tree/job_info.h>
 #include <sup/oac-tree/job_states.h>
 #include <sup/oac-tree/local_job.h>
+#include <sup/oac-tree/procedure.h>
 #include <sup/oac-tree/sequence_parser.h>
+#include <sup/oac-tree/variable_registry.h>
 
 #include <gtest/gtest.h>
 
@@ -110,6 +112,22 @@ TEST_F(LocalJobTest, GetInfo)
   EXPECT_EQ(job_info.GetProcedureName(), "Common header");
   EXPECT_EQ(job_info.GetNumberOfVariables(), 3);
   EXPECT_EQ(job_info.GetNumberOfInstructions(), 3);
+}
+
+TEST_F(LocalJobTest, WorkspaceOnlyProcedure)
+{
+  EXPECT_CALL(m_test_job_info_io, InitNumberOfInstructions(0)).Times(Exactly(1));
+  EXPECT_CALL(m_test_job_info_io, VariableUpdated(_, _, true)).Times(Exactly(1));
+
+  auto proc = std::make_unique<Procedure>();
+  EXPECT_TRUE(proc->AddVariable("var", GlobalVariableRegistry().Create("Local")));
+  LocalJob job{std::move(proc), m_test_job_info_io};
+  auto job_info = job.GetInfo();
+  EXPECT_EQ(job_info.GetRootInstructionInfo(), nullptr);
+  EXPECT_EQ(job_info.GetNumberOfInstructions(), 0);
+  EXPECT_EQ(job_info.GetNumberOfVariables(), 1);
+  JobState initial_job_state = JobState::kInitial;
+  EXPECT_TRUE(m_test_job_info_io.WaitForJobState(initial_job_state, 0.0));
 }
 
 TEST_F(LocalJobTest, Start)

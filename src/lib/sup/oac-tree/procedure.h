@@ -176,6 +176,11 @@ public:
 
   /**
    * @brief Setup the procedure.
+   *
+   * @details A procedure without instructions (workspace only) is set up without error.
+   *
+   * @throw ProcedureSetupException when attributes or the preamble are invalid, or when there are
+   * multiple top-level instructions and none of them is marked as root.
    */
   void Setup();
 

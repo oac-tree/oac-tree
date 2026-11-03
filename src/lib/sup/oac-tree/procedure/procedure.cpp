@@ -181,6 +181,10 @@ void Procedure::Setup()
   }
   SetupPreamble();
   m_workspace->Setup();
+  if (m_instructions.empty())
+  {
+    return;  // workspace-only procedure
+  }
   if (RootInstruction() == nullptr)
   {
     std::string error_message = "Procedure::Setup(): No root instruction";

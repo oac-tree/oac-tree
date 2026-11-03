@@ -143,10 +143,24 @@ TEST_F(ProcedureTest, SetupFailure)
     EXPECT_THROW(procedure.Setup(), ProcedureSetupException);
   }
   {
-    // Absence of root instruction causes failure
+    // Multiple top-level instructions without a root instruction cause failure
     Procedure procedure;
+    procedure.PushInstruction(GlobalInstructionRegistry().Create("Wait"));
+    procedure.PushInstruction(GlobalInstructionRegistry().Create("Wait"));
+    ASSERT_EQ(procedure.RootInstruction(), nullptr);
     EXPECT_THROW(procedure.Setup(), ProcedureSetupException);
   }
+}
+
+// A procedure without instructions (workspace only) can be set up.
+TEST_F(ProcedureTest, SetupWithoutInstructions)
+{
+  Procedure procedure;
+  EXPECT_TRUE(procedure.AddVariable("var", GlobalVariableRegistry().Create("Local")));
+  EXPECT_NO_THROW(procedure.Setup());
+  EXPECT_EQ(procedure.GetStatus(), ExecutionStatus::SUCCESS);
+  sup::UnitTestHelper::EmptyUserInterface ui;
+  EXPECT_NO_THROW(procedure.ExecuteSingle(ui));
 }
 
 TEST_F(ProcedureTest, GetWorkspace)

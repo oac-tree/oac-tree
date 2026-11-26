@@ -53,7 +53,7 @@ private:
   ExecutionStatus ExecuteSingleImpl(UserInterface&, Workspace&) override {
     return ExecutionStatus::SUCCESS;
   }
-  std::vector<const Instruction*> ChildInstructionsImpl() const {
+  std::vector<const Instruction*> ChildInstructionsImpl() const override {
     std::vector<const Instruction*> result;
     result.push_back(std::addressof(m_child));
     result.push_back(std::addressof(m_child));

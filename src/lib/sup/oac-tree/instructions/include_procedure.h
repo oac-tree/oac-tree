@@ -26,8 +26,6 @@
 #include <sup/oac-tree/decorator_instruction.h>
 #include <sup/oac-tree/workspace.h>
 
-#include <memory>
-
 namespace sup
 {
 namespace oac_tree

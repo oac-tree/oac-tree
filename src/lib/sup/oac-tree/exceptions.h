@@ -24,7 +24,6 @@
 #define SUP_OAC_TREE_EXCEPTIONS_H_
 
 #include <exception>
-#include <stdexcept>
 #include <string>
 
 namespace sup

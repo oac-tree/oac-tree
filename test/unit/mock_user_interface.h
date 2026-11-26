@@ -28,8 +28,6 @@
 
 #include <gmock/gmock.h>
 
-#include <cstring>
-
 namespace sup
 {
 namespace oac_tree

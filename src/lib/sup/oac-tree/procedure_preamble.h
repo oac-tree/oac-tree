@@ -24,7 +24,6 @@
 #define SUP_OAC_TREE_PROCEDURE_PREAMBLE_H_
 
 #include <sup/dto/basic_scalar_types.h>
-#include <cstdint>
 #include <string>
 #include <vector>
 

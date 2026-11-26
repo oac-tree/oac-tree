@@ -31,9 +31,6 @@
 #include <sup/dto/json_type_parser.h>
 #include <sup/dto/json_value_parser.h>
 
-#include <chrono>
-#include <cmath>
-
 namespace
 {
 std::string VariableSetupExceptionMessage(const sup::oac_tree::Variable& var,

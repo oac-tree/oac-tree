@@ -26,7 +26,6 @@
 #include <sup/oac-tree/instruction.h>
 
 #include <future>
-#include <memory>
 
 namespace sup
 {

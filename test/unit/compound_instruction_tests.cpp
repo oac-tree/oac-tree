@@ -20,7 +20,6 @@
  * of the distribution package.
  ******************************************************************************/
 
-#include "gmock/gmock.h"
 #include <sup/oac-tree/compound_instruction.h>
 #include <sup/oac-tree/instructions/wait.h>
 

@@ -30,7 +30,6 @@
 #include <sup/oac-tree/user_interface.h>
 
 #include <chrono>
-#include <cstdint>
 
 namespace sup
 {

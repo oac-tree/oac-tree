@@ -28,7 +28,6 @@
 
 #include <sup/dto/anytype.h>
 
-#include <map>
 #include <string>
 #include <vector>
 

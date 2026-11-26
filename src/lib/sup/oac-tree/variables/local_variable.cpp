@@ -32,8 +32,6 @@
 #include <sup/dto/anyvalue.h>
 #include <sup/dto/anyvalue_helper.h>
 
-#include <memory>
-
 namespace sup
 {
 namespace oac_tree

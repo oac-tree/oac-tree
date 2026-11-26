@@ -28,8 +28,6 @@
 
 #include <sys/stat.h>
 
-#include <cstdio>
-
 using namespace sup::oac_tree;
 
 const std::string TEST_FILE_NAME = "GenericUtilsTestFile";

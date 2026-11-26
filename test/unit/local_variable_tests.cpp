@@ -28,8 +28,6 @@
 
 #include <gtest/gtest.h>
 
-#include <algorithm>
-#include <future>
 #include <sstream>
 
 using namespace sup::oac_tree;

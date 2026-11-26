@@ -27,7 +27,6 @@
 #include <sup/dto/anytype_registry.h>
 
 #include <algorithm>
-#include <atomic>
 #include <condition_variable>
 #include <set>
 #include <mutex>

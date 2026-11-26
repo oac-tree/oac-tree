@@ -26,7 +26,6 @@
 #include <list>
 #include <mutex>
 #include <set>
-#include <vector>
 
 namespace sup
 {

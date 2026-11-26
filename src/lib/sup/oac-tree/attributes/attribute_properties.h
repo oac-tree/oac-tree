@@ -27,10 +27,6 @@
 
 #include <sup/dto/anytype.h>
 
-#include <map>
-#include <string>
-#include <vector>
-
 namespace sup
 {
 namespace oac_tree

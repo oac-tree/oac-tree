@@ -28,7 +28,6 @@
 #include <sup/xml/tree_data.h>
 
 #include <memory>
-#include <string>
 
 namespace sup
 {

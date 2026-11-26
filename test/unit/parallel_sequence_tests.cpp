@@ -32,8 +32,6 @@
 
 #include <gtest/gtest.h>
 
-#include <algorithm>
-
 using namespace sup::oac_tree;
 
 const std::string ProcedureSequenceString =

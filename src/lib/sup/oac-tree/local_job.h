@@ -28,7 +28,6 @@
 #include <sup/oac-tree/procedure.h>
 
 #include <memory>
-#include <string>
 
 namespace sup
 {

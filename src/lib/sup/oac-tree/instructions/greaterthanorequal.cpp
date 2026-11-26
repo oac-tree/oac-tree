@@ -32,7 +32,6 @@
 #include <sup/dto/anyvalue_operations.h>
 #include <sup/dto/basic_scalar_types.h>
 
-#include <iostream>
 #include <string>
 
 namespace sup
